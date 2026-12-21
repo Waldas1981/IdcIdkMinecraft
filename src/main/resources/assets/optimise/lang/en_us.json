@@ -1,0 +1,7 @@
+{
+	"key.optimise.esp": "Toggle player ESP",
+	"key.optimise.builder": "Toggle auto-builder",
+	"key.optimise.hud": "Toggle PvP HUD",
+	"key.optimise.tool": "Toggle auto-tool",
+	"category.optimise": "Optimise"
+}

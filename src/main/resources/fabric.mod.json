@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "optimise",
+	"version": "${version}",
+	"name": "Optimise",
+	"description": "Client-side utilities: player ESP, auto schematic builder, PvP HUD and smart auto-tool.",
+	"authors": [
+		"waldas"
+	],
+	"contact": {
+		"sources": "https://github.com/Waldas1981/IdcIdkMinecraft"
+	},
+	"license": "MIT",
+	"icon": "assets/optimise/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.optimise.OptimiseMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
