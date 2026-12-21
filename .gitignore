@@ -1,0 +1,20 @@
+.gradle/
+build/
+out/
+run/
+runs/
+
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+.classpath
+.project
+.settings/
+bin/
+
+# mod artifacts
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
