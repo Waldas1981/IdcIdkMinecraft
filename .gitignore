@@ -18,3 +18,4 @@ bin/
 # mod artifacts
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+!dist/*.jar
