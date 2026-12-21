@@ -1,114 +1,96 @@
-# Optimise - specification
+# Optimise — technical spec (v1.0.0, Minecraft 26.3)
 
-Version 0.1.0 · target: Minecraft 1.20.1, Fabric Loader ≥ 0.15.11, Fabric API,
-Java 17. Client-side only (`environment: client`), no server component.
+## Target
 
-## 1. Player ESP (`H`)
+| | |
+|---|---|
+| Minecraft | 26.3 “Wilderness Bound” (stable, Java 25) |
+| Loader | Fabric loader ≥ 0.20.1 |
+| Fabric API | 0.170.0+26.3 |
+| Mod version | 1.0.0 |
+| Environment | client (`environment: "client"`), entrypoint `dev.optimise.OptimiseMod` |
+| Mixins | none |
+| Mappings | none — the game ships deobfuscated since 26.1, sources and jar use Mojang names directly |
 
-**Goal.** Make other players inside `espRange` blocks visible through terrain.
+Source layout follows the Fabric template’s split source sets: shared resources under
+`src/main/resources`, all code under `src/client/java`.
 
-- Hook: `WorldRenderEvents.AFTER_ENTITIES`.
-- Target set: all entities in a cube of `espRange` around the player
-  (`World.getOtherEntities`), filtered to `PlayerEntity`, self excluded.
-- Geometry: axis-aligned box grown by 0.05 blocks around each target
-  (`getX/Y/Z`, `getWidth`, `getHeight`), translated by the render camera
-  position, drawn as 12 edges with `VertexFormat.DrawMode.DEBUG_LINES` and
-  `VertexFormats.POSITION_COLOR`.
-- Through-wall behaviour: the depth test is queried with `glIsEnabled`,
-  disabled for the duration of the draw and restored to its previous value;
-  `RenderSystem.depthMask(false)` while drawing, restored after. The shader is
-  `GameRenderer::getPositionColorProgram`.
-- Colour: `espColour` (RGB hex, alpha fixed at 255).
-- Initial state from config key `esp`, then toggled with `H`.
+## Module map
 
-## 2. Auto-builder (`B`)
+| Category | Module | Config key | Notes |
+|---|---|---|---|
+| RENDER | Player ESP | `espPlayers` | quick key `H` |
+| RENDER | Hostile ESP | `espHostile` | |
+| RENDER | Passive ESP | `espPassive` | |
+| RENDER | Item ESP | `espItems` | |
+| RENDER | Container ESP | `espContainers` | rescan every 10 ticks, `containerRange` |
+| RENDER | Waypoints | `espWaypoints` | |
+| RENDER | ESP range | `espRange` | 32/48/64/96 |
+| RENDER | Container range | `containerRange` | 16/24/32/48/64 |
+| HUD | Info stack | `hudInfo` | XYZ, facing, FPS, ping, mem, clock, biome, speed, nearest WP |
+| HUD | Keystrokes + CPS | `hudKeystrokes` | 1 s CPS window |
+| HUD | Armour | `hudArmor` | slots 39→36, durability bars |
+| HUD | Effects | `hudEffects` | registry name + mm:ss |
+| HUD | Stock | `hudStock` | totems / gapples / pearls |
+| HUD | Cooldown bar | `hudCooldown` | `getAttackStrengthScale` |
+| HUD | Low-health flash | `lowHealthFlash` | below 6 HP |
+| PLAYER | Auto tool | `autoTool` | quick key `G`, attack-key gated, best `getDestroySpeed` |
+| PLAYER | Auto sprint | `autoSprint` | forward key + food > 6 |
+| PLAYER | Auto eat | `autoEat` | hunger ≤ 17, selected slot `instanceof FoodItem` |
+| PLAYER | Zoom | `zoomEnabled` | hold `Z` → FOV 30, restores base |
+| PLAYER | Fullbright | `fullbright` | gamma → 1.0 (validated cap), restores base |
+| PVP | Combo counter | `comboCounter` | strength ≥ 0.9 heuristic, resets on damage/target/10 s |
+| PVP | Reach display | `reachDisplay` | eye → last hit location |
+| PVP | Target box | `targetBox` | crosshair entity |
+| BUILD | Schematic builder | `builder` | quick key `B` |
+| BUILD | Placement delay | `builderPacing` | 1/2/3/5/8 ticks |
+| BUILD | Waypoint add/remove/clear | — | writes `optimise_waypoints.txt` |
+| BUILD | Reload schematic | — | re-reads `optimise_schematic.txt` |
+| — | HUD master | `hudEnabled` | quick key `K` |
+| — | Dashboard | — | key `#` (SDL scancode 49, physical hash key on UK layouts) |
 
-**Goal.** Place the blocks of a schematic file automatically, without aiming.
+## HUD rendering
 
-- Schematic: `config/optimise_schematic.txt`, `x y z` per line relative to the
-  anchor, `#` comments, blank lines ignored, whitespace or comma separated.
-  Optional 4th token (block id) is parsed but unused - material comes from the
-  hotbar. Missing/empty file falls back to one block at the origin.
-- First run writes a sample hut: 5x5 floor at y=0, two-high perimeter walls with
-  a one-wide doorway on the north side.
-- Anchor: block directly under the player's feet, captured when `B` starts a
-  build. Targets are absolute positions, sorted by layer (bottom first), then by
-  horizontal distance from the anchor.
-- Placement loop (runs on `ClientTickEvents.END_CLIENT_TICK`):
-  1. drop targets that are no longer air;
-  2. pick a hotbar slot that has blocks (prefer the current slot);
-  3. take the first remaining target that is within 4.0 blocks of the eye point
-     (player eye approximated at `getY() + 1.62`) and has a solid neighbour:
-     below first, otherwise the closest horizontal non-air neighbour;
-  4. fabricate a `BlockHitResult` on the shared face and call
-     `interactionManager.interactBlock`, then swing;
-  5. wait `builderPacing` ticks and repeat.
-- Failure handling: a target that is still air after 3 attempts is blacklisted
-  for the session; 10 consecutive passes with nothing to place stop the build
-  (`status` shows `stuck`); an empty hotbar pauses the build with a status
-  message. Finishing sets status `done`.
-- Status line is shown by the PvP HUD while a build is active.
+One Fabric HUD element (`HudElementRegistry.attachElementAfter(MISC_OVERLAYS, …)`) draws
+every text line, cell and bar with `GuiGraphicsExtractor.fill/drawString`. ESP boxes are
+projected in `EspOverlay.project()` from the player’s eye position, yaw/pitch and the
+current `options.fov()` value — eight AABB corners are transformed to screen space and an
+outline + name/distance label is drawn. This keeps the mod entirely on the HUD layer: no
+world-render events, no render pipelines, no mixins.
 
-## 3. PvP HUD (`K`)
+## Files written
 
-**Goal.** Always-on overlay with the numbers you check mid-fight.
+```
+config/optimise.properties        all module switches (java.util.Properties)
+config/optimise_waypoints.txt     name,x,y,z per line, # comments
+config/optimise_schematic.txt     x y z block per line, # comments, first line = name
+```
 
-- Hook: `HudRenderCallback.EVENT`.
-- Top-left column (10 px lines): header, FPS (`MinecraftClient.getCurrentFps`),
-  `XYZ` with one decimal, LMB/RMB CPS (clicks in the last 1000 ms, sampled on
-  the end-client-tick edge of `attackKey` / `useKey`), attack cooldown bar
-  (`PlayerEntity.getAttackCooldownProgress`, drawn only while < 1.0), builder
-  status while a build is running.
-- Keystrokes, bottom-left: W / A S D squares plus wider LMB / RMB squares,
-  14 px cells with 2 px gaps, pressed keys highlighted, labels centred by a
-  6 px-per-character estimate. Key state comes from
-  `GameOptions.forwardKey` etc. via `KeyBinding.isPressed`.
-- Colours: `hudColour` for text, fixed highlight colours for keys/bar.
-- Initial state from config key `hud`, toggled with `K`.
+The default schematic (a small cobble hut) is written on first builder start.
 
-## 4. Auto-tool (`G`)
+## Key bindings
 
-**Goal.** Always mine with the best tool in the hotbar.
+Registered through `KeyMappingHelper.registerKeyMapping` under the category
+`key.category.optimise.main` (“Optimise”). The dashboard key is created with
+`InputConstants.Type.KEYBOARD` and scancode `49` — SDL’s backslash key, which produces `#`
+on UK physical layouts; on other layouts the Controls screen can rebind it like any other
+key. Other quick keys use the letter-key constants (`KEY_B`, `KEY_G`, `KEY_H`, `KEY_K`,
+`KEY_Z`).
 
-- Runs on the end-client-tick event, only while
-  `ClientPlayerInteractionManager.isBreakingBlock()` is true and the crosshair
-  target is a block.
-- Scores all 9 hotbar slots with `ItemStack.getMiningSpeedMultiplier(state)`
-  (empty stacks score 0), switches `PlayerInventory.selectedSlot` only when a
-  strictly better slot exists - so holding the current tool never flaps.
-- Initial state from config key `autoTool`, toggled with `G`.
+## Offline build notes (how this jar was produced)
 
-## 5. Configuration
+The release jar is compiled with the Eclipse batch compiler (ECJ) against a hand-written
+stub tree of the exact 26.3/Fabric signatures used, then packaged without remapping —
+correct for 26.1+ where the game is deobfuscated. Class files are major version 66 and run
+on the Java 25 runtime the game requires. Signature sources: fabric-api 0.170.0+26.3
+source (HUD, screen, key-mapping and interaction mixins), the 26.3 example-mod template,
+and two real 26.3 mods for camera/FOV/keybind usage.
 
-`config/optimise.properties`, created with defaults on first run:
+## Known limitations
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `esp` | `true` | ESP starts on |
-| `hud` | `true` | HUD starts on |
-| `autoTool` | `true` | auto-tool starts on |
-| `espColour` | `FF4040` | box colour, RGB hex |
-| `espRange` | `64` | ESP scan radius, blocks |
-| `hudColour` | `FFFFFF` | HUD text colour, RGB hex |
-| `builderPacing` | `3` | ticks between placements (min 1) |
-
-## 6. Keybinds
-
-Registered through `KeyBindingHelper`, category `category.optimise`
-(translated in `assets/optimise/lang/en_us.json`):
-
-| Key | Translation key | Action |
-| --- | --- | --- |
-| `H` | `key.optimise.esp` | toggle ESP |
-| `B` | `key.optimise.builder` | start/stop auto-builder |
-| `K` | `key.optimise.hud` | toggle HUD |
-| `G` | `key.optimise.tool` | toggle auto-tool |
-
-All four are rebindable in the normal Controls screen.
-
-## 7. Non-goals (for 0.1.0)
-
-- No mixins, no server-side code, no commands.
-- No per-block materials in schematics yet (4th column reserved).
-- No config screen - the properties file is enough for now.
-- No raycast-based ESP occlusion sorting; boxes are drawn in list order.
+- World-space rendering is deliberately avoided; ESP labels clip at the screen edge like
+  any HUD element.
+- `getLatency()` and `gameMode.useItemOn` follow the signatures fabric’s own mixins target;
+  a future game patch that renames them would need a rebuild.
+- No voice chat, minimap or map-file reading — those would need server-side data or
+  third-party libraries.
