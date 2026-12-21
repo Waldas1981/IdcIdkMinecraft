@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "optimise",
+	"version": "${version}",
+	"name": "Optimise",
+	"description": "Advanced client-side utilities for SMP play: ESP overlays, a modular HUD, waypoints, PvP tools, auto-tool and an auto schematic builder. Press # to open the dashboard.",
+	"authors": [
+		"waldas"
+	],
+	"contact": {
+		"sources": "https://github.com/Waldas1981/IdcIdkMinecraft"
+	},
+	"license": "MIT",
+	"icon": "assets/optimise/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.optimise.OptimiseMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

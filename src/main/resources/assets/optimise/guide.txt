@@ -1,0 +1,1396 @@
+# Optimise technique guide - every category from the reference list,
+# browsable in-game from the HUD tab ("Open technique guide").
+# Format: @C|index|CATEGORY|description  then  @E|Entry  then body lines.
+
+@C|1|BASIC MOVEMENT AND CONTROLS|Movement, inputs, control techniques, camera control and sprint behaviour.
+@E|Walk
+Walk - What it means: Basic movement while the player stays on the ground. How it works: The player moves with keyboard input while camera, sprint and collision remain active. Why it matters: It is the foundation for every later positioning technique.
+
+@E|Sprint
+Sprint - What it means: Faster forward movement while sprinting. How it works: Sprint increases forward speed and normally changes hunger drain, camera feel and movement rhythm. Why it matters: Sprint affects escapes, chases, knockback recovery, bridging and PvP spacing.
+
+@E|Sneak
+Sneak - What it means: Crouched movement used for safety and precision. How it works: Sneaking changes movement speed, edge behaviour and the player's visual pose. Why it matters: It helps prevent falls, makes block placement safer and supports careful PvP movement.
+
+@E|Jump
+Jump - What it means: Moving vertically to get over blocks or obstacles. How it works: The player leaves the ground for a short arc and lands based on terrain and momentum. Why it matters: Jump timing matters in parkour, chases, combat and world traversal.
+
+@E|Camera control
+Camera control - What it means: Steering view direction independently from character movement. How it works: Mouse movement changes yaw and pitch while movement keys continue to drive the body. Why it matters: Accurate camera control is required for bridging, building, mining, combat and Elytra flight.
+
+@E|Sprint reset
+Sprint reset - What it means: Briefly stopping or changing sprint state to influence movement or attack timing. How it works: The player toggles sprint, forward input or attack timing around a movement action. Why it matters: It is a timing tool used in combat, knockback control and advanced movement.
+
+@E|Walk vs sprint timing
+Walk vs sprint timing - What it means: Choosing when to walk and when to sprint. How it works: The player changes speed according to terrain, danger, combat range or resource pressure. Why it matters: Correct timing improves control, stamina management and survival.
+
+@C|2|PARKOUR AND TRAVERSAL|Jumping techniques, obstacle movement, momentum control and route navigation.
+@E|Obstacle jump
+Obstacle jump - What it means: Jumping across or over a gap or obstacle. How it works: The player combines forward movement, camera alignment and jump timing. Why it matters: It is used in caves, bases, PvP movement, parkour maps and survival traversal.
+
+@E|Momentum control
+Momentum control - What it means: Managing speed through jumps, turns and landings. How it works: Direction, sprint state and landing position affect the next movement. Why it matters: Good momentum keeps routes fast and reduces fall risk.
+
+@E|Landing control
+Landing control - What it means: Choosing where and how the player lands. How it works: The player adjusts the final jump or flight path toward a safe landing target. Why it matters: It prevents fall damage, missed jumps and bad combat positions.
+
+@E|Fall recovery
+Fall recovery - What it means: Recovering from an accidental or forced fall. How it works: The player uses available terrain, blocks, water, Elytra or other survival tools. Why it matters: It turns a dangerous mistake into a survivable event.
+
+@E|Route planning
+Route planning - What it means: Choosing a path before moving through an area. How it works: The player checks gaps, height, hazards, blocks and exit points first. Why it matters: Good routes save time, hunger and health.
+
+@E|Jump timing
+Jump timing - What it means: Pressing jump at the correct moment. How it works: The player coordinates jump input with the edge, gap or obstacle. Why it matters: Consistent timing is the core of reliable parkour.
+
+@C|3|CLUTCH TECHNIQUES|Emergency saves for failed jumps, falls and dangerous landings.
+@E|Water bucket clutch
+Water bucket clutch - What it means: Placing water before landing to reduce or survive fall damage. How it works: The player selects water and places it at the landing point during the fall. Why it matters: It can save the player from a fatal drop when no other safe route exists.
+
+@E|Cobweb clutch
+Cobweb clutch - What it means: Entering or placing cobweb to stop a dangerous fall or movement. How it works: Cobweb slows entities strongly enough to interrupt a fall or chase. Why it matters: It is an emergency tool for falls, escapes and trapping situations.
+
+@E|Elytra clutch
+Elytra clutch - What it means: Opening Elytra at the last safe moment to convert a fall into a glide. How it works: The player activates Elytra and steers toward a safe landing. Why it matters: It can rescue deep falls when timing and durability allow.
+
+@E|Boat clutch
+Boat clutch - What it means: Using a boat as a landing or movement tool in an emergency. How it works: The player places or uses the boat while falling or moving near terrain. Why it matters: It is situational but can interrupt a fatal landing.
+
+@E|Block clutch
+Block clutch - What it means: Placing a block under or beside the player to create a landing. How it works: The player selects a block and places it against nearby geometry during a fall. Why it matters: It can save a failed jump when a placeable surface exists.
+
+@E|Pearl recovery
+Pearl recovery - What it means: Using an Ender Pearl to escape an unrecoverable position. How it works: The player throws the pearl toward a safer destination before impact. Why it matters: It trades health and resources for immediate relocation.
+
+@E|TNT clutch
+TNT clutch - What it means: Using TNT movement or explosion timing as an emergency displacement tool. How it works: The player uses carefully controlled TNT knockback or placement. Why it matters: It is dangerous but can move the player when normal recovery fails.
+
+@C|4|BRIDGING AND BLOCK PLACEMENT|Movement-based building techniques for crossing gaps and reaching new positions.
+@E|Straight bridge
+Straight bridge - What it means: Building a direct bridge across a gap. How it works: The player moves backward or forward while placing blocks at the edge. Why it matters: It is the simplest reliable crossing method.
+
+@E|Diagonal bridge
+Diagonal bridge - What it means: Building across a gap at an angle. How it works: The player combines diagonal movement with careful block placement. Why it matters: It can shorten routes when direct paths are blocked.
+
+@E|Ninjia bridge
+Ninjia bridge - What it means: A faster bridge style using timed backward movement and placement. How it works: The player coordinates sneak or movement rhythm with block clicks. Why it matters: It reduces exposure while crossing dangerous gaps.
+
+@E|Jump bridge
+Jump bridge - What it means: Bridging while jumping to maintain speed. How it works: The player times jumps and placements together. Why it matters: It trades control for speed in practiced hands.
+
+@E|Tower bridge
+Tower bridge - What it means: Building upward while moving across a gap. How it works: The player stacks blocks while changing height and position. Why it matters: It creates elevation during traversal.
+
+@E|Safe placement
+Safe placement - What it means: Placing blocks in a way that avoids falling into the gap. How it works: The player uses edge alignment, slower movement or temporary cover. Why it matters: It reduces risk while learning faster bridging methods.
+
+@C|5|WATER AND BOAT MOVEMENT|Water travel, swimming, boat movement, currents and underwater positioning.
+@E|Swim
+Swim - What it means: Moving through water. How it works: The player uses forward input and camera direction while buoyancy and drag apply. Why it matters: It is required for rivers, oceans, drains and underwater routes.
+
+@E|Boat travel
+Boat travel - What it means: Moving across water in a boat. How it works: The player boards a boat and steers it with normal movement input. Why it matters: It is fast and hunger-efficient over long water distances.
+
+@E|Boat turn
+Boat turn - What it means: Controlling boat direction and turn radius. How it works: Steering input changes the boat's heading over time. Why it matters: Good turns avoid shore collisions and keep routes efficient.
+
+@E|Current reading
+Current reading - What it means: Understanding water flow and how it moves the player. How it works: Flowing water pushes entities along its direction and strength. Why it matters: It affects bridges, farms, escapes and underwater navigation.
+
+@E|Underwater escape
+Underwater escape - What it means: Using water to break line of sight or escape danger. How it works: The player moves underwater or changes direction while obscured. Why it matters: It can interrupt chases and projectile tracking.
+
+@E|Water landing
+Water landing - What it means: Landing in water to reduce fall danger. How it works: The player steers toward a water target before impact. Why it matters: It is one of the simplest fall-recovery tools.
+
+@C|6|ELYTRA FLIGHT|Elytra activation, flight control, landing, damage management and long-distance travel.
+@E|Elytra launch
+Elytra launch - What it means: Starting a glide from a height or launch point. How it works: The player activates Elytra while falling and converts downward motion into forward flight. Why it matters: It enables fast travel and emergency descent.
+
+@E|Rocket boost
+Rocket boost - What it means: Using fireworks to accelerate Elytra flight. How it works: The player uses fireworks while gliding to gain or maintain speed. Why it matters: It extends range and makes long flights practical.
+
+@E|Flight steering
+Flight steering - What it means: Controlling direction and altitude while gliding. How it works: Camera movement changes the glide path while speed and gravity act on the player. Why it matters: It is required to avoid terrain and reach targets.
+
+@E|Landing
+Landing - What it means: Ending Elytra flight safely. How it works: The player slows, descends and touches down on a safe surface. Why it matters: Bad landings cause fall damage or death.
+
+@E|Durability management
+Durability management - What it means: Monitoring Elytra durability so flight does not fail mid-air. How it works: The player checks durability and avoids risky flights when it is low. Why it matters: Elytra failure during flight can be fatal.
+
+@E|Firework management
+Firework management - What it means: Managing fireworks used for Elytra boosts. How it works: The player tracks stock and uses boosts only when needed. Why it matters: Running out of fireworks strands the player.
+
+@E|Altitude control
+Altitude control - What it means: Managing height during flight. How it works: The player trades speed for height or height for speed while steering. Why it matters: It determines whether the flight clears terrain.
+
+@C|7|VEHICLES|Boats, minecarts, pigs, striders, horses, camels and vehicle-based movement.
+@E|Boat basics
+Boat basics - What it means: Placing, entering and controlling a boat. How it works: The player uses the boat item on water, boards it and steers. Why it matters: It is the standard water transport tool.
+
+@E|Minecart basics
+Minecart basics - What it means: Using rails and minecarts for transport. How it works: The player places rails and carts, then rides the track. Why it matters: It enables fast, automated overland travel.
+
+@E|Rail planning
+Rail planning - What it means: Planning efficient rail routes. How it works: The player chooses straight runs, slopes and station points. Why it matters: Good planning saves resources and travel time.
+
+@E|Horse riding
+Horse riding - What it means: Taming and riding horses for fast land travel. How it works: The player tames the horse, equips a saddle and steers. Why it matters: It is fast travel without fuel costs.
+
+@E|Pig riding
+Pig riding - What it means: Riding a pig with a carrot on a stick. How it works: The player equips the carrot-on-a-stick and steers the pig. Why it matters: It is a novelty but a real movement option.
+
+@E|Strider riding
+Strider riding - What it means: Crossing lava using a strider. How it works: The player rides the strider while controlling direction with a warped fungus on a stick. Why it matters: It is the only safe lava transport.
+
+@E|Camel movement
+Camel movement - What it means: Using camels for mounted travel and height. How it works: The player mounts the camel and uses its movement and dash behaviour. Why it matters: It offers unique movement for desert travel and multiplayer transport.
+
+@C|8|FALL DAMAGE AND SURVIVAL MOVEMENT|Fall distance, damage timing, safe descent and recovery options.
+@E|Fall distance
+Fall distance - What it means: The distance fallen before landing. How it works: Fall damage scales with distance dropped after the initial safe threshold. Why it matters: Knowing the threshold prevents avoidable deaths.
+
+@E|Safe drop
+Safe drop - What it means: Descending a height without taking significant damage. How it works: The player uses shorter staged drops or a safe landing material. Why it matters: It preserves health during normal exploration.
+
+@E|Damage timing
+Damage timing - What it means: Understanding when fall damage is applied. How it works: Damage is evaluated on landing based on accumulated fall distance. Why it matters: It explains why late corrections sometimes do not help.
+
+@E|Water drop
+Water drop - What it means: Falling into water to avoid fall damage. How it works: Water landing prevents the normal fall damage calculation. Why it matters: It is the simplest clutch material.
+
+@E|Slime landing
+Slime landing - What it means: Landing on slime blocks to reduce impact. How it works: Slime blocks absorb much of the fall impact when landed on correctly. Why it matters: It enables safe deep drops in designed routes.
+
+@E|Hay landing
+Hay landing - What it means: Landing on hay bales to reduce fall damage. How it works: Hay bales reduce fall damage when present at the landing point. Why it matters: It is a placeable safety measure in builds and farms.
+
+@E|Feather falling
+Feather falling - What it means: Enchantment-based fall damage reduction. How it works: Feather Falling reduces damage from falls when worn on boots. Why it matters: It passively protects against mistakes and bad landings.
+
+@C|9|CATCHES AND RECOVERIES|Recovering from missed jumps, failed placements and unexpected movement.
+@E|Pearl catch
+Pearl catch - What it means: Using an Ender Pearl to recover from a failed move. How it works: The player throws the pearl toward a safe destination mid-failure. Why it matters: It converts some mistakes into survivable relocations.
+
+@E|Block catch
+Block catch - What it means: Placing a block to stop a fall or movement. How it works: The player places a block against nearby geometry during the fall. Why it matters: It can rescue failed jumps when placement is possible.
+
+@E|Water catch
+Water catch - What it means: Placing or reaching water before impact. How it works: The player places water at the landing point during a fall. Why it matters: It is a classic emergency save.
+
+@E|Web catch
+Web catch - What it means: Entering or placing cobweb to stop dangerous movement. How it works: Cobweb strongly slows entities that enter it. Why it matters: It halts falls and chases in emergencies.
+
+@E|Boat catch
+Boat catch - What it means: Using a boat to interrupt a fall or bad landing. How it works: The player places or enters a boat near the landing point. Why it matters: It is situational but can stop a fatal impact.
+
+@E|Vehicle recovery
+Vehicle recovery - What it means: Recovering using any available vehicle. How it works: The player uses a boat, cart or mount to regain controlled movement. Why it matters: Vehicles can restore position when normal movement fails.
+
+@E|Correction jump
+Correction jump - What it means: A late jump that adjusts the landing path. How it works: The player jumps again at the last valid moment to change direction or distance. Why it matters: It saves many near-miss jumps.
+
+@C|10|MINING AND RESOURCE ROUTES|Movement through mining routes, tunnels, branches, ores, hazards and extraction.
+@E|Tunnel movement
+Tunnel movement - What it means: Moving through tunnels efficiently. How it works: The player maintains direction, speed and safety inside narrow routes. Why it matters: It reduces time and risk in underground work.
+
+@E|Branch mining
+Branch mining - What it means: Mining a main tunnel with side branches. How it works: The player digs a main route and checks branches at intervals. Why it matters: It is a systematic way to find ores.
+
+@E|Ore pathing
+Ore pathing - What it means: Moving toward visible or expected ore veins. How it works: The player follows vein direction while preserving safe movement. Why it matters: It improves yield per trip.
+
+@E|Lava awareness
+Lava awareness - What it means: Detecting and avoiding lava while mining. How it works: The player watches for lava flow, sound and lighting clues. Why it matters: Lava is one of the most common mining deaths.
+
+@E|Drip detection
+Drip detection - What it means: Noticing dripping water as a hazard clue. How it works: Drips can indicate water or lava pockets above or nearby. Why it matters: It gives early warning before breaking into a hazard.
+
+@E|Safe extraction
+Safe extraction - What it means: Leaving a mining route safely with collected resources. How it works: The player keeps a known exit path and avoids reckless shortcuts. Why it matters: It protects both the player and the trip's yield.
+
+@E|Inventory rhythm
+Inventory rhythm - What it means: Managing inventory during mining trips. How it works: The player prioritises valuable ores and manages space before it fills. Why it matters: It prevents lost time and left-behind resources.
+
+@E|Escape route
+Escape route - What it means: Keeping a route out of danger while mining. How it works: The player maintains awareness of the way back and possible hazards. Why it matters: It is critical during hostile encounters or collapses.
+
+@C|11|FARM ROUTES AND COLLECTION|Movement around farms, collection paths, sorter access, depot movement and loading.
+@E|Collection loop
+Collection loop - What it means: Repeating a route to collect farm output. How it works: The player follows a consistent path through collection points. Why it matters: It keeps farms efficient and easy to maintain.
+
+@E|Sorter access
+Sorter access - What it means: Reaching item sorting systems safely. How it works: The player moves to access points without blocking item flow. Why it matters: It supports organised storage and maintenance.
+
+@E|Depot movement
+Depot movement - What it means: Moving resources between farm output and storage depots. How it works: The player carries or transports items along a set route. Why it matters: It connects production to usable storage.
+
+@E|Loading path
+Loading path - What it means: The route used to load items into storage or transport. How it works: The player moves through chests, hoppers or vehicles in order. Why it matters: A clear loading path prevents mistakes and loss.
+
+@E|Unloading path
+Unloading path - What it means: The route used to remove items from storage or transport. How it works: The player empties containers or vehicles in a controlled sequence. Why it matters: It keeps input and output separate.
+
+@E|Safe return
+Safe return - What it means: Returning from a farm route without losing progress. How it works: The player keeps the route predictable and hazard-aware. Why it matters: It protects collected resources and the player.
+
+@C|12|TRADING AND MARKET ROUTES|Movement through villager areas, trading stations, market builds and item exchange paths.
+@E|Station access
+Station access - What it means: Reaching villager or trading stations efficiently. How it works: The player follows clear paths to the correct station. Why it matters: It saves time in repeated trading sessions.
+
+@E|Route separation
+Route separation - What it means: Keeping trading routes separate from farm or storage routes. How it works: The player designs distinct paths for different tasks. Why it matters: It prevents congestion and mistakes.
+
+@E|Exchange points
+Exchange points - What it means: Moving items between players or storage at exchange locations. How it works: The player brings goods to a defined point and completes the exchange. Why it matters: It makes multiplayer trade organised.
+
+@E|Market navigation
+Market navigation - What it means: Moving through market or shop builds. How it works: The player follows the layout to the correct stall or counter. Why it matters: It improves usability of player-built economies.
+
+@E|Stock movement
+Stock movement - What it means: Moving traded stock to and from shelves or storage. How it works: The player restocks and collects along a set path. Why it matters: It keeps shops and stations supplied.
+
+@E|Crowd control
+Crowd control - What it means: Managing movement around other players in busy areas. How it works: The player avoids blocking paths and keeps traffic flowing. Why it matters: It prevents jams in multiplayer hubs.
+
+@E|Villager protection
+Villager protection - What it means: Moving in ways that keep villagers safe. How it works: The player avoids exposing villagers to hazards or hostile mobs. Why it matters: Protected villagers preserve the trading economy.
+
+@E|Closed route
+Closed route - What it means: Designing routes that can be secured or closed. How it works: The player includes gates, doors or controls along the route. Why it matters: It protects valuable trading areas.
+
+@C|13|TRAVEL AND FAST MOVEMENT|Nether travel, portals, ice routes, Elytra routes, corridors and long-distance movement.
+@E|Nether highway
+Nether highway - What it means: Fast overworld travel through a Nether tunnel network. How it works: The player builds and uses safe Nether routes at the correct coordinate ratio. Why it matters: It is one of the fastest long-distance travel methods.
+
+@E|Portal network
+Portal network - What it means: Coordinated portals linking important locations. How it works: Portals are placed at matching coordinates in both dimensions. Why it matters: It creates instant travel between bases and farms.
+
+@E|Ice road
+Ice road - What it means: Fast travel on packed ice or blue ice paths. How it works: The player slides on low-friction ice while moving or using a boat. Why it matters: It is fast, controllable and fuel-free.
+
+@E|Boat ice road
+Boat ice road - What it means: Using a boat on ice for very fast travel. How it works: The boat slides along ice with much higher speed than walking. Why it matters: It is one of the fastest ground transport methods.
+
+@E|Elytra route
+Elytra route - What it means: Planned long-distance flight corridors. How it works: The player uses launch points, fireworks and clear flight paths. Why it matters: It connects distant locations quickly.
+
+@E|Portal linking
+Portal linking - What it means: Making portals connect to the intended destination. How it works: Coordinates are aligned so both portals resolve to each other. Why it matters: Mislinked portals cause dangerous or wasted travel.
+
+@E|Corridor movement
+Corridor movement - What it means: Moving through long tunnels and corridors efficiently. How it works: The player keeps direction, lighting and spacing consistent. Why it matters: It reduces time and hazard exposure on long routes.
+
+@E|Travel kit
+Travel kit - What it means: Carrying the right items for long trips. How it works: The player prepares food, blocks, rockets, pearls and spare gear. Why it matters: It prevents stranded or unprepared travel.
+
+@E|Return anchor
+Return anchor - What it means: Keeping a reliable way back from distant travel. How it works: The player records coordinates, sets portals or carries return tools. Why it matters: It prevents loss of progress and gear.
+
+@E|Safe corridor
+Safe corridor - What it means: Building travel corridors with lighting, width and protection. How it works: The player removes hazards and keeps the route secure. Why it matters: Safe corridors make travel repeatable and low-risk.
+
+@C|14|STRUCTURES AND BASE MOVEMENT|Entrances, halls, storage rooms, farms, perimeter routes and secure movement inside builds.
+@E|Entrance flow
+Entrance flow - What it means: Designing how players enter and leave a base. How it works: The entrance supports clear direction and multiple users. Why it matters: Good flow prevents congestion and confusion.
+
+@E|Hall navigation
+Hall navigation - What it means: Moving through large halls and corridors. How it works: The layout provides clear paths to important rooms. Why it matters: It makes large bases usable.
+
+@E|Storage navigation
+Storage navigation - What it means: Reaching the correct storage section quickly. How it works: The player follows labels, layout or sorting systems. Why it matters: It saves time and reduces misplaced items.
+
+@E|Farm access
+Farm access - What it means: Reaching farms without blocking their function. How it works: The player uses dedicated access paths and maintenance space. Why it matters: It keeps farms working while being serviced.
+
+@E|Perimeter route
+Perimeter route - What it means: Moving around a large cleared or controlled area. How it works: The player follows an edge or internal path around the perimeter. Why it matters: It supports safe work in large builds and projects.
+
+@E|Elevator movement
+Elevator movement - What it means: Moving vertically with elevator-style mechanisms or designs. How it works: The player uses water, slime, redstone or other lift systems. Why it matters: Vertical access is essential in tall bases.
+
+@E|Back route
+Back route - What it means: Keeping a secondary path through a base. How it works: The player builds an alternative route for escape or maintenance. Why it matters: It protects against blockage or attack.
+
+@E|Service route
+Service route - What it means: A route for maintenance separate from public paths. How it works: The player accesses redstone, farms and utilities discreetly. Why it matters: It keeps maintenance from disrupting normal use.
+
+@E|Secure route
+Secure route - What it means: A controlled path through sensitive areas. How it works: The player uses doors, gates or checks to restrict access. Why it matters: It protects storage and valuable rooms.
+
+@C|15|PvE MOVEMENT|Combat movement against hostile mobs, spacing, line-of-sight, retreat and control.
+@E|Kiting
+Kiting - What it means: Attacking while keeping distance from a mob. How it works: The player moves away or around while timing attacks. Why it matters: It reduces damage taken while still dealing damage.
+
+@E|Spacing
+Spacing - What it means: Maintaining safe distance from threats. How it works: The player positions relative to mob reach and attack patterns. Why it matters: Correct spacing prevents unnecessary hits.
+
+@E|Line of sight
+Line of sight - What it means: Controlling whether mobs can see the player. How it works: The player uses terrain and cover to break or restore vision. Why it matters: It controls when and how mobs engage.
+
+@E|Retreat
+Retreat - What it means: Leaving combat safely when the fight turns bad. How it works: The player moves toward safety while limiting exposure. Why it matters: Retreat preserves gear and progress.
+
+@E|Hit-and-run
+Hit-and-run - What it means: Attacking briefly then repositioning. How it works: The player strikes and moves before retaliation. Why it matters: It limits damage taken in mobile fights.
+
+@E|Corner control
+Corner control - What it means: Using corners to limit how many mobs can attack. How it works: The player fights from a position that restricts mob approach. Why it matters: It makes large groups manageable.
+
+@E|Choke point
+Choke point - What it means: Using narrow passages to control mob flow. How it works: The player fights where only a few mobs can reach at once. Why it matters: It neutralises numeric disadvantage.
+
+@E|Retreat route
+Retreat route - What it means: A prepared path out of danger. How it works: The player keeps a clear route behind or beside the fight. Why it matters: It prevents being cornered.
+
+@C|16|The Nether|Biome movement, fortress routes, bastion routes, lava navigation, ghast cover and safe return.
+@E|Biome navigation
+Biome navigation - What it means: Crossing Nether biomes safely. How it works: The player adapts routes to terrain, hazards and mob types. Why it matters: Each biome has different dangers.
+
+@E|Fortress route
+Fortress route - What it means: Reaching and moving through Nether fortresses. How it works: The player keeps track of entry points and safe corridors. Why it matters: Fortresses hold valuable resources but are dangerous.
+
+@E|Bastion route
+Bastion route - What it means: Navigating bastion remnants. How it works: The player uses controlled paths while managing piglin threats. Why it matters: Bastions are valuable and deadly.
+
+@E|Lava navigation
+Lava navigation - What it means: Crossing or working near lava safely. How it works: The player uses bridges, boats or fire protection and keeps escape options. Why it matters: Lava is the dominant Nether hazard.
+
+@E|Ghast cover
+Ghast cover - What it means: Staying protected from ghast attacks. How it works: The player uses terrain, roofs or movement to avoid projectiles. Why it matters: Ghasts punish exposed movement.
+
+@E|Fire resistance
+Fire resistance - What it means: Using fire resistance to survive Nether hazards. How it works: The player uses potions or effects to ignore fire and lava damage. Why it matters: It transforms survivability in the Nether.
+
+@E|Safe return
+Safe return - What it means: Keeping a reliable route back from the Nether. How it works: The player preserves portal access and known paths. Why it matters: It prevents dangerous stranded returns.
+
+@C|17|The End|Island movement, outer islands, chorus terrain, End cities, elytra routes and return safety.
+@E|Island hopping
+Island hopping - What it means: Moving between End islands. How it works: The player bridges or flies across gaps between landmasses. Why it matters: It is required to explore the End.
+
+@E|Bridge return
+Bridge return - What it means: Keeping a bridge back to the main island. How it works: The player builds and preserves a return path. Why it matters: Stranding in the End is deadly.
+
+@E|Void awareness
+Void awareness - What it means: Recognising and avoiding void falls. How it works: The player stays aware of edge distance and safe footing. Why it matters: Void falls cannot be recovered from normally.
+
+@E|Chorus terrain
+Chorus terrain - What it means: Moving through chorus plant terrain. How it works: The player navigates around chorus growth and island shapes. Why it matters: It affects movement and building in the outer End.
+
+@E|End city route
+End city route - What it means: Reaching and exploring End cities. How it works: The player plans approach, entry and loot paths. Why it matters: End cities hold elytra and valuable loot.
+
+@E|Elytra route
+Elytra route - What it means: Flying between outer End islands. How it works: The player uses elytra and fireworks to cross the void. Why it matters: It is the practical way to travel the outer End.
+
+@E|Safe landing
+Safe landing - What it means: Landing safely on small End islands. How it works: The player targets solid ground and slows before touchdown. Why it matters: Bad landings can mean void deaths.
+
+@E|Return portal
+Return portal - What it means: Using the End return portal correctly. How it works: The player enters the exit portal after defeating or leaving the dragon fight. Why it matters: It is the normal way back to the overworld.
+
+@C|18|OVERWORLD EXPLORATION|Biomes, strongholds, mineshafts, trail ruins, ocean monuments and exploration safety.
+@E|Biome crossing
+Biome crossing - What it means: Moving safely between different biomes. How it works: The player adapts to terrain, weather, mobs and resources. Why it matters: Long trips cross many hazards.
+
+@E|Stronghold route
+Stronghold route - What it means: Reaching a stronghold and its portal room. How it works: The player follows finder data and safe digging routes. Why it matters: It is required for progression.
+
+@E|Mineshaft route
+Mineshaft route - What it means: Navigating generated mineshafts. How it works: The player keeps track of branches and hazards. Why it matters: Mineshafts are valuable but easy to get lost in.
+
+@E|Trail ruins
+Trail ruins - What it means: Excavating and moving through trail ruins. How it works: The player digs carefully to preserve artifacts and safety. Why it matters: They contain unique loot.
+
+@E|Ocean monument
+Ocean monument - What it means: Entering and navigating ocean monuments. How it works: The player manages water, elders and hostile guardians. Why it matters: Monuments hold valuable resources and dangers.
+
+@E|Treasure route
+Treasure route - What it means: Reaching buried or guarded treasure. How it works: The player follows maps or clues while staying safe. Why it matters: It turns exploration into reward.
+
+@E|Safe camp
+Safe camp - What it means: Setting up temporary safe stops during exploration. How it works: The player creates a protected resting and storage point. Why it matters: It protects progress on long trips.
+
+@E|Exploration kit
+Exploration kit - What it means: Carrying the right supplies for long exploration. How it works: The player prepares food, blocks, tools, boats and markers. Why it matters: It prevents stranded or wasted trips.
+
+@E|Return markers
+Return markers - What it means: Marking the way back during exploration. How it works: The player uses blocks, waypoints or coordinates. Why it matters: It prevents disorientation and loss.
+
+@C|19|FAST TRAVEL SYSTEMS|Portal hubs, ice roads, nether highways, end gateways and player-run transit networks.
+@E|Hub design
+Hub design - What it means: Designing a central travel hub. How it works: The hub connects many destinations with clear signs and routes. Why it matters: It scales travel across a world or server.
+
+@E|Portal indexing
+Portal indexing - What it means: Naming and organising portals by destination. How it works: The player labels portals and keeps a consistent scheme. Why it matters: It prevents wrong-portal travel.
+
+@E|Ice network
+Ice network - What it means: Building interconnected ice roads. How it works: The player lays low-friction paths between key locations. Why it matters: It provides fast, fuel-free ground travel.
+
+@E|Nether network
+Nether network - What it means: Building a connected Nether highway system. How it works: The player maintains safe tunnels at coordinated coordinates. Why it matters: It is the backbone of fast overworld travel.
+
+@E|End gateway
+End gateway - What it means: Using End gateways for outer island travel. How it works: The player enters gateways to reach distant islands. Why it matters: It is the intended outer-End transport.
+
+@E|Transit map
+Transit map - What it means: Keeping a map of travel routes. How it works: The player records destinations, coordinates and route status. Why it matters: It keeps large networks usable.
+
+@E|Ticketing
+Ticketing - What it means: Organising player-run transit stops or services. How it works: The player defines stops, schedules or access rules. Why it matters: It supports multiplayer transport systems.
+
+@E|Maintenance access
+Maintenance access - What it means: Accessing travel systems for repair. How it works: The player keeps service paths to rails, portals and ice. Why it matters: Downtime is reduced when repairs are easy.
+
+@E|Safe stations
+Safe stations - What it means: Building protected arrival and departure points. How it works: The player secures stations against mobs and falls. Why it matters: Safe stations prevent travel deaths.
+
+@C|20|TEAM MOVEMENT|Group travel, escort movement, regrouping, shared routes and coordinated escapes.
+@E|Regroup
+Regroup - What it means: Meeting again after separation. How it works: The players move to a known point or marker. Why it matters: It restores team coordination.
+
+@E|Escort
+Escort - What it means: Moving a player or group under protection. How it works: The escort positions around the protected target. Why it matters: It moves vulnerable players safely.
+
+@E|Follow
+Follow - What it means: Keeping formation behind a leader. How it works: The players maintain spacing and direction behind the lead. Why it matters: It prevents separation and confusion.
+
+@E|Flank route
+Flank route - What it means: Moving around a threat from the side. How it works: The player takes an alternate path to approach from another angle. Why it matters: It changes the geometry of a fight.
+
+@E|Split route
+Split route - What it means: Dividing a group across multiple paths. How it works: The team separates deliberately and reunites later. Why it matters: It covers more ground or avoids congestion.
+
+@E|Shared marker
+Shared marker - What it means: Using agreed landmarks for coordination. How it works: The team references a block, waypoint or coordinate. Why it matters: It keeps everyone aligned.
+
+@E|Safe meeting
+Safe meeting - What it means: Choosing protected meeting points. How it works: The team picks locations with cover and exits. Why it matters: It prevents ambushes at rendezvous.
+
+@E|Escape order
+Escape order - What it means: Deciding who leaves first during a retreat. How it works: The team sets priority to protect vulnerable members. Why it matters: It prevents chaotic and costly retreats.
+
+@E|Role spacing
+Role spacing - What it means: Positioning team members by role. How it works: Fighters, builders and carriers keep appropriate positions. Why it matters: It protects each role during movement.
+
+@E|Group pace
+Group pace - What it means: Moving at the speed the whole group can sustain. How it works: The leader matches pace to the slowest member. Why it matters: It prevents separation and exhaustion.
+
+@C|21|ESCAPE ROUTES|Base exits, tunnel exits, water exits, vertical exits, portal exits and false paths.
+@E|Base exit
+Base exit - What it means: A protected way out of a base. How it works: The exit is hidden, defended or difficult to follow. Why it matters: It protects against raids and ambushes.
+
+@E|Tunnel exit
+Tunnel exit - What it means: An escape through underground routes. How it works: The tunnel leads away from danger to safety. Why it matters: It works when surface routes are blocked.
+
+@E|Water exit
+Water exit - What it means: Escaping through water. How it works: The player uses water routes to break pursuit or reach safety. Why it matters: It is fast and commonly available.
+
+@E|Vertical exit
+Vertical exit - What it means: Escaping upward or downward. How it works: The player uses shafts, elevators or drops. Why it matters: It changes escape direction unexpectedly.
+
+@E|Portal exit
+Portal exit - What it means: Escaping through a portal. How it works: The player enters a prepared portal to leave the area. Why it matters: It provides instant distance from danger.
+
+@E|False path
+False path - What it means: A decoy route that misleads pursuers. How it works: The visible path leads nowhere useful while the real exit is hidden. Why it matters: It buys time during escapes.
+
+@E|Emergency exit
+Emergency exit - What it means: A quick exit used when plans fail. How it works: The player keeps at least one route ready for immediate use. Why it matters: It is the last line of survival.
+
+@E|Route switching
+Route switching - What it means: Changing escape routes during pursuit. How it works: The player moves between prepared paths as needed. Why it matters: It prevents predictability.
+
+@E|Exit lighting
+Exit lighting - What it means: Keeping escape routes lit and usable. How it works: The player lights tunnels and rooms to avoid mobs and confusion. Why it matters: Dark exits become deadly exits.
+
+@E|Exit concealment
+Exit concealment - What it means: Hiding exit locations. How it works: The player conceals doors, tunnels or mechanisms. Why it matters: Hidden exits stay usable when discovered routes do not.
+
+@C|22|HARASSMENT AND PRESSURE MOVEMENT|Siege pressure, raid movement, spawn pressure, entry probing and defence pressure.
+@E|Spawn pressure
+Spawn pressure - What it means: Applying pressure from a forward spawn point. How it works: The attacker stays close enough to keep engaging. Why it matters: It keeps defenders reacting.
+
+@E|Entry probing
+Entry probing - What it means: Testing entrances and weak points. How it works: The attacker checks multiple approaches without overcommitting. Why it matters: It finds vulnerabilities safely.
+
+@E|Rotation
+Rotation - What it means: Switching attack angles during a siege. How it works: The attacker moves between entry points to stretch defenders. Why it matters: It prevents static defence from being enough.
+
+@E|Distraction
+Distraction - What it means: Drawing defenders away from the real target. How it works: The attacker creates visible pressure elsewhere first. Why it matters: It opens the intended route.
+
+@E|Supply pressure
+Supply pressure - What it means: Targeting or threatening enemy supplies. How it works: The attacker pressures resources and access routes. Why it matters: It weakens sustained defence.
+
+@E|Fake retreat
+Fake retreat - What it means: Appearing to withdraw to draw a reaction. How it works: The attacker pulls back briefly then re-engages. Why it matters: It can break defensive discipline.
+
+@E|Repeated entry
+Repeated entry - What it means: Trying entries again after each failure. How it works: The attacker cycles approaches with adjusted timing. Why it matters: Persistence finds openings.
+
+@E|Gate pressure
+Gate pressure - What it means: Applying pressure at gates or doors. How it works: The attacker forces defenders to commit to blocking entry. Why it matters: It ties down defenders at specific points.
+
+@E|Wall pressure
+Wall pressure - What it means: Pressuring walls without necessarily breaking them. How it works: The attacker forces resource use on repairs and guards. Why it matters: It drains defensive resources.
+
+@E|Escape denial
+Escape denial - What it means: Limiting defender exit options. How it works: The attacker watches and pressures known exits. Why it matters: It traps defenders in place.
+
+@C|23|MIND GAMES AND FEINTS|Feints, route fakes, sound pressure, visual pressure and defender hesitation.
+@E|Route fake
+Route fake - What it means: Pretending to take a route then changing. How it works: The player commits visibly then switches direction. Why it matters: It forces premature defender reactions.
+
+@E|Angle fake
+Angle fake - What it means: Showing one attack angle then using another. How it works: The player briefly presents at one side then moves. Why it matters: It opens unexpected entries.
+
+@E|Delay push
+Delay push - What it means: Waiting before pushing to disrupt timing. How it works: The attacker pauses expected timing then moves. Why it matters: It breaks defender rhythm.
+
+@E|Sound pressure
+Sound pressure - What it means: Using movement sounds to influence defenders. How it works: The player creates or removes noise deliberately. Why it matters: Sound changes what defenders believe.
+
+@E|Visual pressure
+Visual pressure - What it means: Showing presence to force reactions. How it works: The player becomes briefly visible in a threatening way. Why it matters: It moves defenders without direct contact.
+
+@E|Hesitation bait
+Hesitation bait - What it means: Creating doubt that slows defender decisions. How it works: The attacker keeps options open and visible. Why it matters: Slow decisions create openings.
+
+@E|False commitment
+False commitment - What it means: Looking fully committed to a fake plan. How it works: The player mimics the timing and posture of a real push. Why it matters: It makes the fake believable.
+
+@E|Bait angle
+Bait angle - What it means: Offering an angle that looks safe to exploit. How it works: The attacker presents a tempting but controlled opening. Why it matters: It draws defenders out of position.
+
+@E|Pause pressure
+Pause pressure - What it means: Using stillness as pressure. How it works: The attacker stops to force defenders to guess. Why it matters: Silence can be as threatening as movement.
+
+@E|Exit fake
+Exit fake - What it means: Pretending to leave then re-entering. How it works: The attacker withdraws briefly then returns quickly. Why it matters: It catches defenders relaxing.
+
+@C|24|PvP FUNDAMENTALS|Range, spacing, click timing, critical timing, knockback, shield, strafe and combos.
+@E|Range
+Range - What it means: The distance at which attacks can connect. How it works: Attack reach and target position determine whether a hit lands. Why it matters: Range control is the base of all PvP spacing.
+
+@E|Spacing
+Spacing - What it means: Managing distance to the opponent. How it works: The player moves to stay at an advantageous distance. Why it matters: Good spacing lets you hit without being hit.
+
+@E|Click timing
+Click timing - What it means: Timing clicks for damage and combos. How it works: Clicks align with cooldown, knockback and opponent movement. Why it matters: Timing beats raw click speed.
+
+@E|Critical timing
+Critical timing - What it means: Attacking while falling to deal critical damage. How it works: The player times a hit during a fall or jump. Why it matters: Crits significantly increase damage output.
+
+@E|Knockback
+Knockback - What it means: Understanding and controlling knockback received and dealt. How it works: Hits push entities based on attack and movement state. Why it matters: It controls spacing after every hit.
+
+@E|Shield
+Shield - What it means: Using a shield to block attacks. How it works: The player raises the shield to intercept incoming hits. Why it matters: It is the primary defensive tool in melee.
+
+@E|Strafe
+Strafe - What it means: Sideways movement during combat. How it works: The player moves laterally while facing the opponent. Why it matters: It makes the player harder to hit.
+
+@E|Combo
+Combo - What it means: Chaining hits before the opponent recovers. How it works: The player maintains spacing and timing across consecutive hits. Why it matters: Combos deal most of the damage in a fight.
+
+@C|25|COMBAT ROLES AND LOADOUTS|Damage dealer, utility, tank, ranged support, anti-armour, anti-projectile and anti-escape loadouts.
+@E|Damage dealer
+Damage dealer - What it means: Loadout focused on maximising damage. How it works: The player uses strong weapons, crits and aggressive timing. Why it matters: It is the primary threat in a fight.
+
+@E|Utility loadout
+Utility loadout - What it means: Loadout carrying tools that control the fight. How it works: The player carries webs, pearls, TNT or other utility. Why it matters: Utility creates the openings damage needs.
+
+@E|Tank loadout
+Tank loadout - What it means: Loadout built to absorb pressure. How it works: The player uses strong armour, shields and healing. Why it matters: It holds positions and protects teammates.
+
+@E|Ranged support
+Ranged support - What it means: Applying pressure from a distance. How it works: The player uses bows, crossbows or tridents from range. Why it matters: It forces reactions without melee risk.
+
+@E|Anti-armour
+Anti-armour - What it means: Tools and tactics that break strong armour. How it works: The player uses axes, maces, crystals or targeted damage. Why it matters: It answers heavily armoured opponents.
+
+@E|Anti-projectile
+Anti-projectile - What it means: Defending against arrows and other projectiles. How it works: The player uses cover, shields, movement or deflection. Why it matters: It protects against ranged pressure.
+
+@E|Anti-escape
+Anti-escape - What it means: Tools that stop opponents from leaving. How it works: The player uses pearls, boats, cobwebs or positioning. Why it matters: Escapes end fights you were winning.
+
+@E|Balanced kit
+Balanced kit - What it means: A loadout covering offense, defense and utility. How it works: The player mixes weapons, armour and key tools. Why it matters: It works against unknown opponents.
+
+@C|26|SWORD KIT|Sword selection, sharpness, sweeping, crit rhythm, knockback, shield pressure, axe switch, food and totem.
+@E|Sword selection
+Sword selection - What it means: Choosing the right sword for the fight. How it works: Material and enchantments set damage and speed. Why it matters: The sword is the default melee tool.
+
+@E|Sharpness
+Sharpness - What it means: Damage-boosting enchantment for swords. How it works: Sharpness increases attack damage per hit. Why it matters: It directly increases kill speed.
+
+@E|Sweeping
+Sweeping - What it means: Using sweeping attacks to hit multiple targets. How it works: A charged sweep can hit adjacent enemies. Why it matters: It helps in group fights.
+
+@E|Crit rhythm
+Crit rhythm - What it means: Repeating critical hits consistently. How it works: The player times falls into every attack window. Why it matters: It multiplies sword damage output.
+
+@E|KB control
+KB control - What it means: Managing knockback with sword hits and sprint resets. How it works: The player changes sprint state around attacks. Why it matters: It keeps combos going.
+
+@E|Shield pressure
+Shield pressure - What it means: Pressuring shield users with timing and axe swaps. How it works: The player mixes attacks to force or break blocks. Why it matters: Shields otherwise shut down sword pressure.
+
+@E|Axe switch
+Axe switch - What it means: Switching to an axe to disable shields. How it works: Axe hits disable shields briefly. Why it matters: It opens shielded opponents.
+
+@E|Food
+Food - What it means: Managing hunger during fights. How it works: The player eats at safe moments to keep regeneration and sprint available. Why it matters: Low hunger loses fights.
+
+@E|Totem
+Totem - What it means: Keeping a totem ready for lethal moments. How it works: The player holds or equips a totem when danger is high. Why it matters: It prevents sudden deaths.
+
+@C|27|AXE KIT|Axe damage, shield disable, cooldown, burst timing, chase, escape punishment, armour break and weapon swap.
+@E|Axe damage
+Axe damage - What it means: High per-hit damage from axes. How it works: Axes trade speed for strong single hits. Why it matters: It pressures armour and health quickly.
+
+@E|Shield disable
+Shield disable - What it means: Using axe hits to disable shields. How it works: A successful axe hit disables the shield for a duration. Why it matters: It beats defensive play.
+
+@E|Cooldown
+Cooldown - What it means: Managing the slower axe attack rhythm. How it works: The player waits for the attack meter between hits. Why it matters: Wasted timing loses damage.
+
+@E|Burst timing
+Burst timing - What it means: Landing axe hits in the strongest moments. How it works: The player times hits after movement or ability windows. Why it matters: Burst damage wins short fights.
+
+@E|Chase
+Chase - What it means: Using axe pressure while pursuing. How it works: The player keeps distance and punishes retreat. Why it matters: Axes are strong in hit-and-run.
+
+@E|Escape punishment
+Escape punishment - What it means: Hitting opponents as they try to leave. How it works: The player times a strong hit on the retreating target. Why it matters: It turns escapes into kills.
+
+@E|Armour break
+Armour break - What it means: Pressuring armour durability and protection. How it works: Repeated strong hits degrade armour effectiveness over time. Why it matters: It weakens long fights.
+
+@E|Weapon swap
+Weapon swap - What it means: Alternating axe and sword for best effect. How it works: The player switches weapons by situation. Why it matters: It combines burst and combo strengths.
+
+@C|28|SPEAR AND LONG-REACH KIT|Reach advantage, poke, retreat pressure, spear spacing, angle control, chase, anti-bridge and retreat.
+@E|Reach advantage
+Reach advantage - What it means: Hitting from beyond normal melee distance. How it works: The longer weapon extends attack reach. Why it matters: It lets you damage without being reached.
+
+@E|Poke
+Poke - What it means: Repeated short attacks from range. How it works: The player lands quick hits then resets distance. Why it matters: It chips opponents safely.
+
+@E|Retreat pressure
+Retreat pressure - What it means: Continuing to hit while backing away. How it works: The player attacks while creating distance. Why it matters: It punishes pursuit.
+
+@E|Spear spacing
+Spear spacing - What it means: Maintaining the weapon's ideal distance band. How it works: The player stays just inside reach but outside counter-reach. Why it matters: The weapon only works at the right distance.
+
+@E|Angle control
+Angle control - What it means: Attacking from angles that limit retaliation. How it works: The player positions off the opponent's centerline. Why it matters: It reduces incoming hits.
+
+@E|Chase
+Chase - What it means: Using reach to pursue safely. How it works: The player hits while moving forward at range. Why it matters: It keeps pressure on fleeing targets.
+
+@E|Anti-bridge
+Anti-bridge - What it means: Pressuring opponents on narrow bridges. How it works: The player uses reach to hit them off or block them. Why it matters: Bridges become death traps for the pursued.
+
+@E|Retreat
+Retreat - What it means: Leaving while keeping the weapon threatening. How it works: The player backs away with coverage from reach. Why it matters: Safe retreat preserves the advantage.
+
+@C|29|MACE KIT|Impact timing, fall setup, crit setup, burst, chase, armour pressure, escape punish and swap timing.
+@E|Impact timing
+Impact timing - What it means: Landing mace hits at the strongest moment. How it works: The mace rewards hits with momentum and height. Why it matters: Timing defines mace damage.
+
+@E|Fall setup
+Fall setup - What it means: Creating a fall before attacking. How it works: The player drops from height into the hit. Why it matters: It enables the mace's burst damage.
+
+@E|Crit setup
+Crit setup - What it means: Combining critical conditions with mace hits. How it works: The player times the attack with fall or jump state. Why it matters: It maximises damage per swing.
+
+@E|Burst
+Burst - What it means: Ending fights quickly with heavy hits. How it works: One or two strong mace hits decide the fight. Why it matters: Burst denies the opponent time to react.
+
+@E|Chase
+Chase - What it means: Closing distance for a mace hit. How it works: The player uses movement and positioning to get in range. Why it matters: A missed setup leaves you exposed.
+
+@E|Armour pressure
+Armour pressure - What it means: Forcing strong hits through armour. How it works: Heavy mace damage overwhelms protection. Why it matters: It answers tank builds.
+
+@E|Escape punish
+Escape punish - What it means: Hitting escaping opponents with burst damage. How it works: The player times the heavy hit as they leave. Why it matters: It stops low-health escapes.
+
+@E|Swap timing
+Swap timing - What it means: Switching between mace and other weapons correctly. How it works: The player swaps by range and situation. Why it matters: The mace is weak when its setup fails.
+
+@C|30|TRIDENT KIT|Melee trident, ranged trident, loyalty, channeling, rip current, storm use, water control and escape throw.
+@E|Melee trident
+Melee trident - What it means: Using the trident as a melee weapon. How it works: It deals strong melee damage at close range. Why it matters: It is a solid all-round weapon.
+
+@E|Ranged trident
+Ranged trident - What it means: Throwing the trident at targets. How it works: The player throws it for long-range damage. Why it matters: It pressures from distance.
+
+@E|Loyalty
+Loyalty - What it means: Enchantment that returns a thrown trident. How it works: The trident flies back after the throw. Why it matters: It prevents losing the weapon.
+
+@E|Channeling
+Channeling - What it means: Enchantment that calls lightning in storms. How it works: A thrown trident in a thunderstorm summons lightning. Why it matters: It adds huge situational damage.
+
+@E|Rip current
+Rip current - What it means: Using riptide to launch with the trident in water or rain. How it works: The player dashes when throwing in wet conditions. Why it matters: It gives extreme mobility.
+
+@E|Storm use
+Storm use - What it means: Fighting during thunderstorms with channeling. How it works: The player uses weather windows for lightning hits. Why it matters: It changes the fight's stakes.
+
+@E|Water control
+Water control - What it means: Creating or using water for trident mechanics. How it works: Water enables riptide and certain movement options. Why it matters: It links combat and terrain.
+
+@E|Escape throw
+Escape throw - What it means: Using a trident throw to cover an escape. How it works: The player throws to pressure pursuers while leaving. Why it matters: It buys distance.
+
+@C|31|BOW KIT|Draw timing, arrow selection, charged shots, sniping, suppression, tracking, cover use and retreat shots.
+@E|Draw timing
+Draw timing - What it means: Releasing the bow at full draw. How it works: Damage and velocity scale with draw time. Why it matters: Weak draws waste shots.
+
+@E|Arrow selection
+Arrow selection - What it means: Choosing arrow types for the situation. How it works: Different arrows add effects or damage. Why it matters: The right arrow answers the target.
+
+@E|Charged shots
+Charged shots - What it means: Fully powered shots for maximum effect. How it works: The player holds the draw to full before releasing. Why it matters: It maximises damage at range.
+
+@E|Sniping
+Sniping - What it means: Hitting distant targets accurately. How it works: The player accounts for travel time and drop. Why it matters: It removes threats before they reach you.
+
+@E|Suppression
+Suppression - What it means: Keeping opponents pinned with arrow pressure. How it works: The player fires repeatedly to limit movement. Why it matters: It controls space without contact.
+
+@E|Tracking
+Tracking - What it means: Aiming at where the target is going. How it works: The player leads moving targets. Why it matters: Moving targets require prediction.
+
+@E|Cover use
+Cover use - What it means: Shooting from behind protection. How it works: The player exposes briefly to fire then returns to cover. Why it matters: It limits return damage.
+
+@E|Retreat shots
+Retreat shots - What it means: Shooting while backing away. How it works: The player fires between movement steps. Why it matters: It punishes pursuers during withdrawal.
+
+@C|32|CROSSBOW KIT|Quick charge, multishot, piercing, pre-load, volley, pressure, escape and inventory management.
+@E|Quick charge
+Quick charge - What it means: Faster crossbow draw with the enchantment. How it works: Quick Charge reduces load time. Why it matters: It makes the crossbow competitive.
+
+@E|Multishot
+Multishot - What it means: Firing three arrows with one shot. How it works: Multishot spreads arrows across a cone. Why it matters: It increases hit chance and pressure.
+
+@E|Piercing
+Piercing - What it means: Arrows that pass through multiple targets. How it works: Piercing arrows continue through entities. Why it matters: It punishes grouped opponents.
+
+@E|Pre-load
+Pre-load - What it means: Loading the crossbow before engaging. How it works: The player loads early and keeps it ready. Why it matters: Instant fire wins opening exchanges.
+
+@E|Volley
+Volley - What it means: Firing a prepared shot into a group. How it works: The player times a loaded shot on clustered targets. Why it matters: It damages several enemies at once.
+
+@E|Pressure
+Pressure - What it means: Keeping loaded-shot pressure on opponents. How it works: The player repeatedly loads and threatens. Why it matters: It forces defensive play.
+
+@E|Escape
+Escape - What it means: Using a loaded crossbow to cover retreat. How it works: The player fires at pursuers while leaving. Why it matters: It protects withdrawal.
+
+@E|Inventory management
+Inventory management - What it means: Managing crossbow ammunition and loaded state. How it works: The player keeps arrows accessible and tracks loaded shots. Why it matters: Empty crossbows are dead weight.
+
+@C|33|CRYSTAL PVP|End crystal, obsidian, anchor, totem, crystal placement, crystal breaking, prediction, burst and defense.
+@E|End crystal
+End crystal - What it means: Using end crystals as explosive damage sources. How it works: Crystals are placed and broken to deal explosion damage. Why it matters: It is one of the highest burst damage tools.
+
+@E|Obsidian
+Obsidian - What it means: The block surface crystals are placed on. How it works: Crystals need a solid blast-resistant surface. Why it matters: Placement control defines crystal fights.
+
+@E|Anchor
+Anchor - What it means: Respawn anchors used for explosive plays in the Nether. How it works: Anchors charge and explode under specific conditions. Why it matters: It is the Nether's crystal equivalent.
+
+@E|Totem
+Totem - What it means: Totems as the survival answer to burst damage. How it works: Totems absorb lethal hits once. Why it matters: Crystal fights are decided by totem count.
+
+@E|Crystal placement
+Crystal placement - What it means: Placing crystals quickly and safely. How it works: The player places on valid surfaces near the target. Why it matters: Placement speed sets the tempo.
+
+@E|Crystal breaking
+Crystal breaking - What it means: Breaking crystals to detonate them. How it works: The player attacks the placed crystal. Why it matters: Timing the break determines who takes damage.
+
+@E|Prediction
+Prediction - What it means: Placing where the opponent will move. How it works: The player anticipates movement and positions the explosion. Why it matters: Static placement is easy to avoid.
+
+@E|Burst
+Burst - What it means: Chaining crystal damage quickly. How it works: The player places and breaks repeatedly under pressure. Why it matters: Burst overwhelms healing and totems.
+
+@E|Defense
+Defense - What it means: Surviving crystal pressure. How it works: The player uses movement, totems, blocks and spacing. Why it matters: Defense decides long crystal fights.
+
+@C|34|ANCHOR PVP|Anchor placement, charge state, glowstone, prediction, burst, Nether use, defense and totem pressure.
+@E|Anchor placement
+Anchor placement - What it means: Placing respawn anchors for combat. How it works: The player places anchors on valid surfaces. Why it matters: It sets up Nether explosive plays.
+
+@E|Charge state
+Charge state - What it means: Managing anchor charge before use. How it works: Anchors need charge to function as intended. Why it matters: Uncharged anchors are useless.
+
+@E|Glowstone
+Glowstone - What it means: The item used to charge anchors. How it works: Glowstone adds charge to the anchor. Why it matters: It is the fuel of anchor combat.
+
+@E|Prediction
+Prediction - What it means: Placing anchors where opponents will be. How it works: The player anticipates movement before detonation. Why it matters: It makes anchor damage connect.
+
+@E|Burst
+Burst - What it means: Chaining anchor explosions. How it works: The player repeats placement and detonation under pressure. Why it matters: Burst damage ends fights fast.
+
+@E|Nether use
+Nether use - What it means: Using anchors where they actually work. How it works: Anchors behave differently outside the Nether. Why it matters: The dimension decides the tactic.
+
+@E|Defense
+Defense - What it means: Surviving anchor pressure. How it works: The player uses movement, cover and totems. Why it matters: It keeps you alive in burst range.
+
+@E|Totem pressure
+Totem pressure - What it means: Forcing opponents to use totems. How it works: Repeated burst damage consumes their totems. Why it matters: Out-toteming wins extended fights.
+
+@C|35|BED PVP|Bed placement, bed breaking, defence blocks, prediction, respawn pressure, burst, escape and totem use.
+@E|Bed placement
+Bed placement - What it means: Placing beds for offensive or defensive use. How it works: Beds are placed in positions that matter for the fight. Why it matters: Beds are both goal and weapon.
+
+@E|Bed breaking
+Bed breaking - What it means: Destroying opponent beds to remove respawns. How it works: Beds break after sustained attacks. Why it matters: It removes their safety net.
+
+@E|Defence blocks
+Defence blocks - What it means: Blocking access to beds with blocks. How it works: The player builds cover around the bed. Why it matters: It slows or stops bed attempts.
+
+@E|Prediction
+Prediction - What it means: Anticipating where bed plays will happen. How it works: The player reads opponent routes to the bed. Why it matters: It sets up counters.
+
+@E|Respawn pressure
+Respawn pressure - What it means: Pressuring opponents immediately after respawn. How it works: The player holds position near the respawn point. Why it matters: It denies recovery time.
+
+@E|Burst
+Burst - What it means: Quick damage around bed objectives. How it works: The player chains hits during bed attempts. Why it matters: It converts pressure into kills.
+
+@E|Escape
+Escape - What it means: Leaving a failed bed attempt safely. How it works: The player withdraws before being trapped. Why it matters: It preserves the kit.
+
+@E|Totem use
+Totem use - What it means: Using totems during bed fights. How it works: The player triggers totems at critical moments. Why it matters: It extends the fight for another attempt.
+
+@C|36|CART AND MOVEMENT PVP|Cart placement, rail pressure, movement denial, prediction, burst, escape, defense and terrain use.
+@E|Cart placement
+Cart placement - What it means: Placing minecarts to control space or trap movement. How it works: The player places carts where movement matters. Why it matters: Carts can block or catch opponents.
+
+@E|Rail pressure
+Rail pressure - What it means: Using rails and carts to pressure a position. How it works: The player creates movement threats with rail lines. Why it matters: It constrains where opponents can go.
+
+@E|Movement denial
+Movement denial - What it means: Preventing opponents from moving freely. How it works: The player uses carts, blocks and positioning together. Why it matters: Denied movement makes hits guaranteed.
+
+@E|Prediction
+Prediction - What it means: Placing cart threats where opponents will move. How it works: The player anticipates routes. Why it matters: Reactive placement rarely connects.
+
+@E|Burst
+Burst - What it means: Combining cart pressure with quick damage. How it works: The player attacks while movement is constrained. Why it matters: It converts control into kills.
+
+@E|Escape
+Escape - What it means: Using carts or rails to escape. How it works: The player uses vehicle movement to leave quickly. Why it matters: It creates distance unexpectedly.
+
+@E|Defense
+Defense - What it means: Defending against cart-based pressure. How it works: The player avoids constrained positions and destroys threats. Why it matters: It keeps movement free.
+
+@E|Terrain use
+Terrain use - What it means: Using terrain to amplify cart plays. How it works: The player combines slopes, walls and rails. Why it matters: Terrain makes movement denial stronger.
+
+@C|37|ATTRIBUTE AND LOADOUT SWAPPING|Damage, speed, health, resistance, reach, cooldown, cooldown reduction, swap timing and kit presets.
+@E|Damage setup
+Damage setup - What it means: Building a loadout around damage output. How it works: The player selects gear and effects that raise damage. Why it matters: It defines kill speed.
+
+@E|Speed setup
+Speed setup - What it means: Building a loadout around movement speed. How it works: The player selects effects and gear that increase speed. Why it matters: Speed changes every spacing calculation.
+
+@E|Health setup
+Health setup - What it means: Building a loadout around survivability. How it works: The player prioritises health and protection. Why it matters: It extends how long you stay in a fight.
+
+@E|Resistance setup
+Resistance setup - What it means: Building a loadout around damage resistance. How it works: The player uses protection and effects that reduce incoming damage. Why it matters: It answers burst-heavy opponents.
+
+@E|Reach setup
+Reach setup - What it means: Building a loadout around attack reach. How it works: The player selects tools that extend effective range. Why it matters: Reach wins spacing.
+
+@E|Cooldown reduction
+Cooldown reduction - What it means: Reducing waits between strong actions. How it works: The player uses gear or effects that shorten cooldowns. Why it matters: More frequent actions means more pressure.
+
+@E|Swap timing
+Swap timing - What it means: Switching loadout pieces at the right moment. How it works: The player swaps gear by situation. Why it matters: Right-time swaps beat single fixed kits.
+
+@E|Kit presets
+Kit presets - What it means: Keeping prepared loadouts for common situations. How it works: The player organises hotbar and inventory patterns. Why it matters: Fast preparation wins openers.
+
+@C|38|KNOCKBACK CONTROL|Knockback received, knockback dealt, velocity, spacing reset, combo break, shield timing, escape and prediction.
+@E|KB received
+KB received - What it means: Understanding and reducing knockback taken. How it works: Movement and armour affect how far you are pushed. Why it matters: It determines whether combos continue.
+
+@E|KB dealt
+KB dealt - What it means: Controlling how far opponents are pushed. How it works: Attack timing and sprint state affect knockback output. Why it matters: It sets up or breaks combos.
+
+@E|Velocity
+Velocity - What it means: The motion applied by hits and explosions. How it works: Velocity vectors decide post-hit movement. Why it matters: Reading velocity lets you follow up correctly.
+
+@E|Spacing reset
+Spacing reset - What it means: Re-establishing distance after a hit. How it works: The player moves immediately after knockback applies. Why it matters: It keeps you at your ideal range.
+
+@E|Combo break
+Combo break - What it means: Ending an opponent's combo with movement. How it works: The player changes direction or distance sharply. Why it matters: It stops incoming damage chains.
+
+@E|Shield timing
+Shield timing - What it means: Blocking at the moment knockback would hit. How it works: The player raises the shield around expected hits. Why it matters: Well-timed blocks negate pressure.
+
+@E|Escape
+Escape - What it means: Using knockback to create distance. How it works: The player moves with received velocity away from danger. Why it matters: It turns a hit into an exit.
+
+@E|Prediction
+Prediction - What it means: Anticipating where knockback will send a target. How it works: The player follows the expected trajectory. Why it matters: It keeps combos connected.
+
+@C|39|BAITING AND LURING|Safe bait, risky bait, resource bait, escape bait, angle bait, retreat bait, overcommitment and counter.
+@E|Safe bait
+Safe bait - What it means: Offering a low-risk temptation. How it works: The player shows an opening that costs little to offer. Why it matters: Safe bait probes without exposing you.
+
+@E|Risky bait
+Risky bait - What it means: Offering a real opening to draw a commitment. How it works: The player exposes more but keeps an answer ready. Why it matters: It creates bigger counter opportunities.
+
+@E|Resource bait
+Resource bait - What it means: Using items or resources as the lure. How it works: The player leaves or displays something valuable. Why it matters: Greed makes baits believable.
+
+@E|Escape bait
+Escape bait - What it means: Faking a vulnerable escape. How it works: The player appears to flee carelessly. Why it matters: It draws pursuit into a trap.
+
+@E|Angle bait
+Angle bait - What it means: Presenting an attack angle as the lure. How it works: The player shows one side then counters. Why it matters: It exploits eager opponents.
+
+@E|Retreat bait
+Retreat bait - What it means: Faking withdrawal to trigger follow-up. How it works: The player backs off then re-engages. Why it matters: Pursuers become attackers' targets.
+
+@E|Overcommitment
+Overcommitment - What it means: Recognising when the opponent has committed too far. How it works: The player identifies exposed position and timing. Why it matters: It is the moment to counter.
+
+@E|Counter
+Counter - What it means: Punishing a successful bait. How it works: The player attacks the committed opponent immediately. Why it matters: It converts bait into damage.
+
+@C|40|TRAPS AND AMBUSH|Static trap, remote trigger, sound trigger, movement trigger, item trigger, lure, false safety and escape.
+@E|Static trap
+Static trap - What it means: A trap that waits without active control. How it works: The trigger fires when conditions are met. Why it matters: It works while you are elsewhere.
+
+@E|Remote trigger
+Remote trigger - What it means: A trap fired from a distance. How it works: The player activates the trap remotely. Why it matters: It keeps you out of danger.
+
+@E|Sound trigger
+Sound trigger - What it means: A trap set off by sound-related conditions. How it works: The trigger responds to proximity or interaction cues. Why it matters: It catches careless movement.
+
+@E|Movement trigger
+Movement trigger - What it means: A trap set off by entity movement. How it works: The trigger detects entities entering a zone. Why it matters: It fires exactly when the target commits.
+
+@E|Item trigger
+Item trigger - What it means: A trap set off by item use or presence. How it works: The trigger responds to item interactions. Why it matters: It punishes greedy looting.
+
+@E|Lure
+Lure - What it means: Drawing the target into the trap. How it works: The player creates a tempting situation leading to the trap. Why it matters: Traps only work on willing targets.
+
+@E|False safety
+False safety - What it means: Making the trap area look safe. How it works: The player hides hazards behind normal-looking terrain. Why it matters: Believability is everything.
+
+@E|Escape
+Escape - What it means: Keeping your own route out of the trap area. How it works: The player has a safe path that avoids the trigger. Why it matters: Traps should never catch their owner.
+
+@C|41|INVENTORY PRESSURE|Hotbar pressure, offhand pressure, swap pressure, inventory disruption, resource denial, armour pressure, escape pressure and prediction.
+@E|Hotbar pressure
+Hotbar pressure - What it means: Forcing opponents to use specific hotbar slots under stress. How it works: The situation demands quick access to specific items. Why it matters: Messy hotbars lose fast fights.
+
+@E|Offhand pressure
+Offhand pressure - What it means: Pressuring the offhand slot's contents. How it works: Shields, totems and blocks in the offhand are targeted by tactics. Why it matters: The offhand holds defensive answers.
+
+@E|Swap pressure
+Swap pressure - What it means: Making frequent swapping costly. How it works: The fight punishes slow or wrong swaps. Why it matters: It rewards prepared hotbars.
+
+@E|Inventory disruption
+Inventory disruption - What it means: Forcing disorganised inventory states. How it works: Pressure causes misplaced items and wrong selections. Why it matters: Disorganisation causes mistakes.
+
+@E|Resource denial
+Resource denial - What it means: Preventing opponents from reaching healing or utility. How it works: Pressure keeps them fighting instead of eating or swapping. Why it matters: Denied resources end fights.
+
+@E|Armour pressure
+Armour pressure - What it means: Pressuring armour state and replacement. How it works: Sustained damage forces armour management mid-fight. Why it matters: Broken armour decides outcomes.
+
+@E|Escape pressure
+Escape pressure - What it means: Making escape require the wrong items. How it works: Pressure blocks pearls, boats or blocks from being used cleanly. Why it matters: It traps opponents in the fight.
+
+@E|Prediction
+Prediction - What it means: Anticipating opponent inventory decisions. How it works: The player reads likely swaps and pre-empts them. Why it matters: It lets you counter before the swap lands.
+
+@C|42|HEALING AND PRESSURE|Safe heal, pressure heal, food timing, golden apple, potion, totem, suppression and interruption.
+@E|Safe heal
+Safe heal - What it means: Healing when the opponent cannot punish it. How it works: The player heals during confirmed safety. Why it matters: Healing at the wrong time is a free hit for them.
+
+@E|Pressure heal
+Pressure heal - What it means: Healing while still under threat. How it works: The player combines movement, cover and healing. Why it matters: Sometimes healing must happen anyway.
+
+@E|Food timing
+Food timing - What it means: Eating at the right moments. How it works: The player eats when hunger and safety allow. Why it matters: Hunger loss stops regeneration and sprint.
+
+@E|Golden apple
+Golden apple - What it means: Using golden apples for instant sustain. How it works: Golden apples provide healing and absorption. Why it matters: They extend fights under pressure.
+
+@E|Potion
+Potion - What it means: Using potions for combat effects. How it works: The player drinks or throws potions at key moments. Why it matters: Potions change fight math instantly.
+
+@E|Totem
+Totem - What it means: Using totems to survive lethal damage. How it works: The totem triggers when damage would kill. Why it matters: It is the last-resort survival tool.
+
+@E|Suppression
+Suppression - What it means: Preventing the opponent from healing. How it works: Continuous pressure keeps them acting instead of eating. Why it matters: Denying heals wins attrition.
+
+@E|Interruption
+Interruption - What it means: Breaking an opponent's heal attempt. How it works: The player attacks or threatens during their healing window. Why it matters: Interrupted heals waste their resources.
+
+@C|43|TOTEM MANAGEMENT|Totem count, offhand totem, swap timing, burst protection, escape protection, prediction, resource pressure and team support.
+@E|Totem count
+Totem count - What it means: Tracking remaining totems. How it works: The player counts totems used by both sides. Why it matters: The first side to run out loses.
+
+@E|Offhand totem
+Offhand totem - What it means: Keeping a totem in the offhand slot. How it works: The offhand triggers automatically when needed. Why it matters: It is the fastest protection.
+
+@E|Swap timing
+Swap timing - What it means: Moving totems into place at the right moment. How it works: The player pre-swaps before dangerous moments. Why it matters: Late swaps do not save you.
+
+@E|Burst protection
+Burst protection - What it means: Surviving sudden high damage. How it works: Totems absorb the lethal hit once. Why it matters: Burst is the main way players die.
+
+@E|Escape protection
+Escape protection - What it means: Using totems to survive disengagement. How it works: The totem triggers while retreating. Why it matters: It lets you leave fights you lost.
+
+@E|Prediction
+Prediction - What it means: Forcing totem usage before it is needed. How it works: Pressure makes opponents pop totems early. Why it matters: Early pops mean fewer saves later.
+
+@E|Resource pressure
+Resource pressure - What it means: Making totem replacement difficult. How it works: The opponent struggles to re-stock totems. Why it matters: It turns fights into a war of attrition.
+
+@E|Team support
+Team support - What it means: Supplying and protecting teammates' totems. How it works: The team shares and tracks totem resources. Why it matters: Team totem economy wins team fights.
+
+@C|44|GEAR CONDITION AND DURABILITY|Weapon durability, armour durability, tool durability, food stock, projectile stock, escape stock, totem stock and loadout checks.
+@E|Weapon durability
+Weapon durability - What it means: Monitoring weapon durability during use. How it works: The player checks before it breaks mid-fight. Why it matters: A broken weapon ends the fight for you.
+
+@E|Armour durability
+Armour durability - What it means: Monitoring armour durability. How it works: The player tracks protection as it degrades. Why it matters: Failing armour loses protection silently.
+
+@E|Tool durability
+Tool durability - What it means: Monitoring tool durability during work. How it works: The player replaces tools before they fail. Why it matters: It protects mining and building progress.
+
+@E|Food stock
+Food stock - What it means: Tracking remaining food. How it works: The player counts food during trips and fights. Why it matters: Empty food means no recovery.
+
+@E|Projectile stock
+Projectile stock - What it means: Tracking arrows and throwable items. How it works: The player counts ranged ammunition. Why it matters: Empty ranged tools remove pressure options.
+
+@E|Escape stock
+Escape stock - What it means: Tracking escape items like pearls. How it works: The player counts emergency tools. Why it matters: No escape items means no second chances.
+
+@E|Totem stock
+Totem stock - What it means: Tracking remaining totems. How it works: The player counts totems before and during fights. Why it matters: It is the true measure of fight endurance.
+
+@E|Loadout checks
+Loadout checks - What it means: Verifying the full loadout before committing. How it works: The player checks gear, food, blocks and utility. Why it matters: Most losses start with missing items.
+
+@C|45|ESCAPE AND REPOSITION|Linear escape, route switch, vertical escape, concealment, bait escape, team escape, resource use and prediction.
+@E|Linear escape
+Linear escape - What it means: Leaving along a direct route. How it works: The player runs the fastest clear path. Why it matters: It is the simplest exit.
+
+@E|Route switch
+Route switch - What it means: Changing exit routes during pursuit. How it works: The player moves between prepared paths. Why it matters: It breaks pursuit prediction.
+
+@E|Vertical escape
+Vertical escape - What it means: Escaping up or down. How it works: The player uses height or depth to break contact. Why it matters: It changes the fight's geometry.
+
+@E|Concealment
+Concealment - What it means: Breaking line of sight to escape. How it works: The player uses terrain and darkness. Why it matters: Unseen escapes succeed most often.
+
+@E|Bait escape
+Bait escape - What it means: Making the escape look like something else. How it works: The player fakes a different intention first. Why it matters: It delays pursuit reaction.
+
+@E|Team escape
+Team escape - What it means: Escaping with a group's coordination. How it works: The team covers and regroups during withdrawal. Why it matters: Group escapes preserve the whole team.
+
+@E|Resource use
+Resource use - What it means: Spending resources to escape. How it works: The player uses pearls, boats, blocks or food. Why it matters: Resources spent on escape are worth it if you live.
+
+@E|Prediction
+Prediction - What it means: Anticipating where pursuers will cut you off. How it works: The player reads likely interception routes. Why it matters: It avoids escapes into traps.
+
+@C|46|TEAM COORDINATION|Callouts, target focus, space control, role rotation, retreat call, regroup, resource sharing and pressure timing.
+@E|Callouts
+Callouts - What it means: Communicating positions and threats. How it works: The team shares concise information. Why it matters: Shared information wins team fights.
+
+@E|Target focus
+Target focus - What it means: Attacking the same target together. How it works: The team concentrates damage on one opponent. Why it matters: Focused damage removes players.
+
+@E|Space control
+Space control - What it means: Controlling areas of the fight. How it works: The team holds and denies key positions. Why it matters: Space decides where fights happen.
+
+@E|Role rotation
+Role rotation - What it means: Switching roles as the fight changes. How it works: Fighters, supports and carriers adapt positions. Why it matters: Rigid roles get exploited.
+
+@E|Retreat call
+Retreat call - What it means: Deciding together when to leave. How it works: A clear call ends the engagement. Why it matters: Half-retreats get teams wiped.
+
+@E|Regroup
+Regroup - What it means: Reassembling after separation. How it works: The team returns to an agreed point. Why it matters: It restores coordinated strength.
+
+@E|Resource sharing
+Resource sharing - What it means: Sharing healing, totems and utility. How it works: The team distributes resources where needed. Why it matters: Shared resources extend the whole team.
+
+@E|Pressure timing
+Pressure timing - What it means: Coordinating when to apply pressure. How it works: The team attacks in sync. Why it matters: Synchronised pressure overwhelms defense.
+
+@C|47|FEINTS AND MIND GAMES|Angle feint, timing feint, resource feint, escape feint, false aggression, false passivity, prediction and counter.
+@E|Angle feint
+Angle feint - What it means: Showing a false attack angle. How it works: The player presents one side then attacks another. Why it matters: It pulls defense out of position.
+
+@E|Timing feint
+Timing feint - What it means: Showing a false attack rhythm. How it works: The player changes timing to disrupt blocks. Why it matters: It beats rhythm-based defense.
+
+@E|Resource feint
+Resource feint - What it means: Showing resources you do not intend to use. How it works: The player displays items to alter behavior. Why it matters: It changes opponent decisions.
+
+@E|Escape feint
+Escape feint - What it means: Faking an escape. How it works: The player pretends to flee then counters. Why it matters: Chasing players become vulnerable.
+
+@E|False aggression
+False aggression - What it means: Appearing more committed than you are. How it works: The player pressures hard but keeps exits. Why it matters: It forces defensive errors.
+
+@E|False passivity
+False passivity - What it means: Appearing passive to lower guard. How it works: The player waits quietly then strikes. Why it matters: Relaxed opponents make mistakes.
+
+@E|Prediction
+Prediction - What it means: Anticipating the opponent's read of your feints. How it works: The player layers feints based on reactions. Why it matters: Depth wins mind games.
+
+@E|Counter
+Counter - What it means: Punishing an opponent's failed feint. How it works: The player attacks the exposed commitment. Why it matters: It turns their trick into your damage.
+
+@C|48|CLICKING|CPS control, click consistency, hit timing, shield timing, crit timing, block timing, combo timing, pressure timing, escape timing and prediction.
+@E|CPS control
+CPS control - What it means: Controlling clicks per second deliberately. How it works: The player chooses a rate that fits the weapon and fight. Why it matters: Useful beats frantic.
+
+@E|Click consistency
+Click consistency - What it means: Keeping a steady clicking rhythm. How it works: The player maintains even intervals between clicks. Why it matters: Consistency makes timing reliable.
+
+@E|Hit timing
+Hit timing - What it means: Landing clicks when they count. How it works: Clicks align with range, cooldown and target movement. Why it matters: Timed hits beat spam.
+
+@E|Shield timing
+Shield timing - What it means: Blocking clicks with correct shield timing. How it works: The shield raises around incoming hits. Why it matters: It converts clicks into survival.
+
+@E|Crit timing
+Crit timing - What it means: Clicking during critical windows. How it works: The player clicks while falling for crit damage. Why it matters: It raises damage per click.
+
+@E|Block timing
+Block timing - What it means: Using block interactions at correct moments. How it works: The player places or uses blocks during combat windows. Why it matters: Correct timing keeps actions safe.
+
+@E|Combo timing
+Combo timing - What it means: Chaining clicks to hold a combo. How it works: Click rhythm matches knockback and spacing. Why it matters: Combos are where damage accumulates.
+
+Pressure timing - What it means: Choosing when clicking becomes pressure. How it works: The player increases click rate when the opponent is vulnerable. Why it matters: It converts advantages into kills.
+
+@E|Escape timing
+Escape timing - What it means: Clicking the right items while escaping. How it works: The player times pearl, block or boat clicks. Why it matters: Missed escape clicks are fatal.
+
+@E|Prediction
+Prediction - What it means: Clicking where the target will be. How it works: The player leads and anticipates movement. Why it matters: It keeps clicks connected.
+
+@C|49|HACK CLIENT: KILLAURA AND AUTO-ATTACK|Automated attack modules. Flagged: these require a modded client and are typically blocked or bannable on vanilla servers; use only where you own the server or on permitted clients.
+@E|Killaura
+Killaura - What it means: Automatically attacks valid targets in range. How it works: The module selects a target and swings without manual clicks. Why it matters: It is the core automation module; Optimise implements it as a plain toggle with rotation and range limits.
+
+@E|Triggerbot
+Triggerbot - What it means: Attacks only when the crosshair is over a target. How it works: The module fires when the raycast hits an entity. Why it matters: It looks more human than free aura because aim still matters.
+
+@E|Aim assist
+Aim assist - What it means: Nudges view toward nearby targets. How it works: The module rotates smoothly toward a target within an angle. Why it matters: It reduces aim strain without full aimbot snapping.
+
+@E|Reach
+Reach - What it means: Extends the distance at which attacks connect. How it works: Client-side reach extensions are server-corrected; only works where the server allows it. Why it matters: Listed honestly: on vanilla servers extra reach does not register.
+
+@E|Velocity
+Velocity - What it means: Reduces incoming knockback. How it works: Client packet modification; servers can detect or ignore it. Why it matters: Listed honestly: it does not work against vanilla servers that correct velocity.
+
+@E|Criticals
+Criticals - What it means: Forces critical-hit conditions automatically. How it works: The module applies jump or motion state before attacks. Why it matters: Optimise implements this as the crit boost toggle.
+
+@E|Auto clicker
+Auto clicker - What it means: Clicks at a set rate automatically. How it works: The module swings on a timer while attack is held. Why it matters: Optimise implements this with a configurable CPS limit.
+
+@C|50|HACK CLIENT: AIMBOT AND TARGETING|Aim automation modules. Flagged: full aimbot is server- and serverlist-dependent and commonly banned; Optimise ships soft aim assist only.
+@E|Aimbot
+Aimbot - What it means: Locks view onto targets automatically. How it works: Full aimbot snaps rotations to hitboxes. Why it matters: Listed for completeness; Optimise does not ship hard lock - aim assist is the human-looking version.
+
+@E|Snap aim
+Snap aim - What it means: Instant rotation jumps to a target. How it works: The view teleports to the target angle. Why it matters: It is detectable and inhuman; kept out on purpose.
+
+@E|Smooth aim
+Smooth aim - What it means: Gradual rotation toward targets. How it works: The view interpolates toward the aim point. Why it matters: It is the only aim automation that can look human; this is what Optimise's aim assist does.
+
+@E|Angle prediction
+Angle prediction - What it means: Predicting target movement for aim. How it works: The module leads the target's trajectory. Why it matters: It is the difference between hitting still and moving targets.
+
+@E|Target selection
+Target selection - What it means: Choosing which entity to attack. How it works: Priority by distance, health, angle or armor. Why it matters: Optimise picks the nearest valid target with player/mob filters.
+
+@E|FOV limit
+FOV limit - What it means: Restricts automation to a field of view cone. How it works: Only targets inside the cone are considered. Why it matters: It keeps behaviour plausible and camera-controlled.
+
+@C|51|HACK CLIENT: TRIGGERS AND EVENT MODULES|Event-driven automation. Flagged: server-dependent; Optimise implements the vanilla-friendly subset.
+@E|Auto armor
+Auto armor - What it means: Equips the best armor automatically. How it works: The module compares armor values and swaps. Why it matters: Listed; Optimise does not ship it yet in1.2.0.
+
+@E|Auto tool
+Auto tool - What it means: Picks the best tool for the block. How it works: The module selects by mining speed. Why it matters: Optimise ships this in the PLAYER tab.
+
+@E|Auto sword
+Auto sword - What it means: Switches to the best weapon automatically. How it works: The module selects by damage. Why it matters: Listed for completeness.
+
+@E|Auto eat
+Auto eat - What it means: Eats when hunger is low. How it works: The module uses food at a threshold. Why it matters: Optimise ships this in the PLAYER tab.
+
+@E|Auto totem
+Auto totem - What it means: Equips a totem when health is low. How it works: The module swaps the offhand to a totem. Why it matters: Optimise ships this in the PLAYER tab.
+
+@E|Auto shield
+Auto shield - What it means: Raises the shield automatically. How it works: The module blocks when attacked. Why it matters: Listed for completeness.
+
+@E|Fast use
+Fast use - What it means: Reduces item use delay. How it works: Client timing changes; server-dependent. Why it matters: Listed honestly: vanilla servers enforce use timing.
+
+@C|52|HACK CLIENT: MOVEMENT MODULES|Automated movement. Flagged: fly and speed are the first things anticheat catches; Optimise ships fly/high jump/safe walk as honest toggles.
+@E|Fly
+Fly - What it means: Sustained flight in survival. How it works: The module sets vanilla flight abilities. Why it matters: Optimise ships this; vanilla servers kick or reset flying players.
+
+@E|Speed
+Speed - What it means: Increased movement speed. How it works: Attribute or motion modification. Why it matters: Listed for completeness; anticheat detects it quickly.
+
+@E|High jump
+High jump - What it means: Higher jump height. How it works: The module boosts vertical motion on jump. Why it matters: Optimise ships this.
+
+@E|Safe walk
+Safe walk - What it means: Prevents walking off block edges. How it works: The module cancels horizontal motion over air. Why it matters: Optimise ships this; it is the scaffold companion.
+
+@E|Step
+Step - What it means: Walks up full blocks without jumping. How it works: Client step-height modification; server-dependent. Why it matters: Listed honestly: unverified for26.3, not shipped.
+
+@E|No slow
+No slow - What it means: Removes item-use slowdown. How it works: Client movement correction while using items. Why it matters: Listed honestly: not shipped in 1.2.0.
+
+@E|Scaffold
+Scaffold - What it means: Places blocks under the player automatically while moving. How it works: The module places against the underside path. Why it matters: Listed for completeness; not shipped in 1.2.0 (needs careful rotation handling).
+
+@C|53|HACK CLIENT: RENDER, WORLD AND UTILITY|Information and world modules. Flagged: render modules are usually client-side only and safest; world automation can be server-detected.
+@E|ESP variants
+ESP variants - What it means: Entity outlines, boxes and health bars. How it works: The HUD projects entities to screen. Why it matters: Optimise ships this in the RENDER tab.
+
+@E|Tracers
+Tracers - What it means: Lines from screen to entities. How it works: Projected lines per entity. Why it matters: Optimise ships this in the VISUALS tab.
+
+@E|Nametags
+Nametags - What it means: Enhanced labels with health and ping. How it works: Projected text per entity. Why it matters: Optimise ships this in the VISUALS tab.
+
+@E|X-ray
+X-ray - What it means: Shows only ores through terrain. How it works: Chunk render filtering. Why it matters: Listed for completeness; not shipped (render pipeline is not mixin-based here).
+
+@E|Chest ESP
+Chest ESP - What it means: Highlights containers through walls. How it works: Known container positions are projected. Why it matters: Optimise ships this in the RENDER tab.
+
+@E|Fullbright
+Fullbright - What it means: Maximum world brightness. How it works: Gamma raise (capped at 1.0 without mixins). Why it matters: Optimise ships this in the PLAYER tab.
+
+@E|Nuker
+Nuker - What it means: Breaks many blocks automatically. How it works: Repeated break packets in a radius. Why it matters: Listed for completeness; not shipped (server-detected quickly).
+
+@E|Auto mine
+Auto mine - What it means: Mines the target block automatically. How it works: The module holds the break action. Why it matters: Listed for completeness.
+
+@E|Timer
+Timer - What it means: Changes client tick rate. How it works: Client timer modification; anticheat-detectable. Why it matters: Listed honestly: not shipped.
+
+@E|Blink
+Blink - What it means: Buffs movement packets then releases them. How it works: Packet queueing. Why it matters: Listed honestly: not shipped (needs packet mixin).
+
+@E|Freecam
+Freecam - What it means: Detaches the camera from the player. How it works: Camera entity offset. Why it matters: Listed for completeness; not shipped in 1.2.0.
+
+@E|Storage view
+Storage view - What it means: Views container contents remotely. How it works: Cached container data display. Why it matters: Listed for completeness; container ESP covers the safe subset.
+
+@C|54|COMBINATION CHAINS|Sequences that combine several techniques into one action.
+@E|Sprint jump bridge
+Sprint jump bridge - What it means: Sprinting, jumping and placing blocks in one sequence. How it works: Movement timing and placement timing overlap. Why it matters: It crosses gaps quickly with practice.
+
+@E|Pearl + water escape
+Pearl + water escape - What it means: Teleporting then landing safely in water. How it works: The pearl targets water and the landing cancels fall danger. Why it matters: It combines relocation and fall safety.
+
+@E|Web + crystal
+Web + crystal - What it means: Trapping a target then applying burst damage. How it works: Cobweb holds the target while crystals detonate. Why it matters: It removes the escape option before damage.
+
+@E|Trap + fire
+Trap + fire - What it means: Boxing a target then applying fire pressure. How it works: The trap restricts movement while fire adds damage. Why it matters: Trapped targets cannot avoid continuous damage.
+
+@E|Boat + knockback
+Boat + knockback - What it means: Using boat positioning with knockback control. How it works: The boat constrains movement while hits apply pressure. Why it matters: It controls where the target can go.
+
+@E|Totem + pearl
+Totem + pearl - What it means: Surviving lethal damage then escaping. How it works: The totem triggers and the pearl creates distance. Why it matters: It converts death into survival and escape.
+
+@E|Shield + axe + crit
+Shield + axe + crit - What it means: Blocking, disabling and punishing in sequence. How it works: The shield defends, the axe disables, the crit finishes. Why it matters: It is a complete melee exchange pattern.
+
+@E|Bow + retreat
+Bow + retreat - What it means: Shooting while withdrawing. How it works: Draw and movement alternate. Why it matters: It punishes pursuit without committing.
+
+@E|Lure + trap
+Lure + trap - What it means: Drawing a target into a prepared trap. How it works: A visible bait leads into the hidden trigger. Why it matters: It converts positioning into a kill.
+
+@E|Siege + escape
+Siege + escape - What it means: Applying pressure then leaving before collapse. How it works: The attacker disengages on a timer or condition. Why it matters: It keeps siege pressure sustainable.
+
+@C|55|MASTER CHECKLIST|A practical sequence: choose the job, check the loadout, choose movement, choose spacing, read pressure, control resources, pick the exit, rotate, predict, finish.
+@E|1. Choose the job
+1. Choose the job - What it means: Decide the current objective first. How it works: The player identifies whether the task is travel, farming, fighting or building. Why it matters: Every technique serves a chosen objective.
+
+@E|2. Check the loadout
+2. Check the loadout - What it means: Verify gear, food, blocks and utility. How it works: The player checks the LOADOUT CONDITION category. Why it matters: Missing items cause most avoidable failures.
+
+@E|3. Choose movement
+3. Choose movement - What it means: Pick the movement method for the route. How it works: The player matches sprint, jump, swim, boat or flight to terrain. Why it matters: Correct movement saves time and hunger.
+
+@E|4. Choose spacing
+4. Choose spacing - What it means: Set the distance you want to fight at. How it works: The player positions by weapon and role. Why it matters: Spacing decides who lands hits.
+
+@E|5. Read pressure
+5. Read pressure - What it means: Notice where pressure is coming from. How it works: The player reads angles, sound and opponent commitment. Why it matters: Pressure direction decides your response.
+
+@E|6. Control resources
+6. Control resources - What it means: Spend healing, totems and utility deliberately. How it works: The player tracks stock during the fight. Why it matters: Resource discipline wins long fights.
+
+@E|7. Pick the escape
+7. Pick the escape - What it means: Keep a known exit route. How it works: The player maintains awareness of a way out. Why it matters: The player who can leave decides when the fight ends.
+
+@E|8. Rotate
+8. Rotate - What it means: Change angle or role when stalled. How it works: The player moves instead of repeating failed pressure. Why it matters: Rotation breaks stalemates.
+
+@E|9. Predict
+9. Predict - What it means: Plan for the next opponent action. How it works: The player reads likely moves and pre-positions. Why it matters: Prediction turns reactions into counters.
+
+@E|10. Finish or disengage
+10. Finish or disengage - What it means: End the fight when the advantage is real. How it works: The player commits to the kill or leaves cleanly. Why it matters: Indecision gives opponents time to recover.
+
+# Sources: Optifine notes (2011), Minecraft PvP guides, Minecraft Wiki,
+# Minecraft speedrunning guides, community PvP/PvE/Elytra/travel manuals.
+# Every category above is browsable in-game from the # dashboard -> HUD tab.
