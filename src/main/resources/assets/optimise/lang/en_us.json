@@ -1,7 +1,9 @@
 {
-	"key.optimise.esp": "Toggle player ESP",
-	"key.optimise.builder": "Toggle auto-builder",
-	"key.optimise.hud": "Toggle PvP HUD",
-	"key.optimise.tool": "Toggle auto-tool",
-	"category.optimise": "Optimise"
+	"key.optimise.ui": "Open Optimise Dashboard",
+	"key.optimise.builder": "Toggle Schematic Builder",
+	"key.optimise.esp": "Toggle Player ESP",
+	"key.optimise.hud": "Toggle HUD",
+	"key.optimise.autotool": "Toggle Auto Tool",
+	"key.optimise.zoom": "Zoom",
+	"key.category.optimise.main": "Optimise"
 }
