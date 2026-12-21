@@ -7,7 +7,7 @@
 | Minecraft | 26.3 “Wilderness Bound” (stable, Java 25) |
 | Loader | Fabric loader ≥ 0.20.1 |
 | Fabric API | 0.170.0+26.3 |
-| Mod version | 1.0.0 |
+| Mod version | 1.1.0 |
 | Environment | client (`environment: "client"`), entrypoint `dev.optimise.OptimiseMod` |
 | Mixins | none |
 | Mappings | none — the game ships deobfuscated since 26.1, sources and jar use Mojang names directly |
@@ -39,15 +39,32 @@ Source layout follows the Fabric template’s split source sets: shared resource
 | PLAYER | Auto eat | `autoEat` | hunger ≤ 17, selected slot `instanceof FoodItem` |
 | PLAYER | Zoom | `zoomEnabled` | hold `Z` → FOV 30, restores base |
 | PLAYER | Fullbright | `fullbright` | gamma → 1.0 (validated cap), restores base |
+| PLAYER | Auto-totem | `autoTotem` | <10 HP → pulse `keySwapOffhand`, restore selection |
 | PVP | Combo counter | `comboCounter` | strength ≥ 0.9 heuristic, resets on damage/target/10 s |
 | PVP | Reach display | `reachDisplay` | eye → last hit location |
 | PVP | Target box | `targetBox` | crosshair entity |
+| TRAPS | Trap armed | `trapEnabled` | quick key `T` |
+| TRAPS | Trigger type | `trapType` | 0 player-on-block, 1 pressure plate, 2 approach, 3 I'm-hurt |
+| TRAPS | Set trigger / trap block | `trapX..Z`, `leverX..Z` | from crosshair; `Integer.MIN_VALUE` = unset |
+| TRAPS | Trigger radius | `trapRadius` | 1–4 (approach = radius × 4) |
+| TRAPS | Alert | `trapAlert` | `gui.setOverlayMessage` + `player.sendSystemMessage` |
+| TRAPS | Activate block | `trapActivate` | `useItemOn` at configured lever/button/TNT |
+| TRAPS | Throw held item | `trapThrow` | auto-face via `setYRot/setXRot`, then `useItem` |
+| TRAPS | Cooldown | `trapCooldown` | 1–10 s between firings |
+| FARMS | Grinder monitor | `farmMonitor`, `farmX..Z`, `farmRadius` | entity counts in region, 500 ms scan |
+| FARMS | Auto bone meal | `autoBoneMeal` | `useItemOn` while holding `Items.BONE_MEAL` |
+| FARMS | Auto replant | `autoReplant` | farmland + air above + `*_seeds` in hand |
+| FARMS | Auto water MLG | `autoMlg` | fall > 6 (own y-tracking + `onGround()`), bucket swap + place |
+| WORLD | Looking-at info | `worldLookingAt` | `BuiltInRegistries.BLOCK.getKey` + block pos |
+| WORLD | Day counter | `worldDayCounter` | dayTime math, sunset in m:ss |
+| WORLD | Mob density | `worldMobDensity` | hostile/passive within 32, 10-tick refresh |
 | BUILD | Schematic builder | `builder` | quick key `B` |
 | BUILD | Placement delay | `builderPacing` | 1/2/3/5/8 ticks |
 | BUILD | Waypoint add/remove/clear | — | writes `optimise_waypoints.txt` |
 | BUILD | Reload schematic | — | re-reads `optimise_schematic.txt` |
 | — | HUD master | `hudEnabled` | quick key `K` |
 | — | Dashboard | — | key `#` (SDL scancode 49, physical hash key on UK layouts) |
+| — | Trap quick key | — | key `T` arms/disarms |
 
 ## HUD rendering
 
@@ -61,7 +78,7 @@ world-render events, no render pipelines, no mixins.
 ## Files written
 
 ```
-config/optimise.properties        all module switches (java.util.Properties)
+config/optimise.properties        all module switches + trap/grinder positions
 config/optimise_waypoints.txt     name,x,y,z per line, # comments
 config/optimise_schematic.txt     x y z block per line, # comments, first line = name
 ```
@@ -76,6 +93,23 @@ Registered through `KeyMappingHelper.registerKeyMapping` under the category
 on UK physical layouts; on other layouts the Controls screen can rebind it like any other
 key. Other quick keys use the letter-key constants (`KEY_B`, `KEY_G`, `KEY_H`, `KEY_K`,
 `KEY_Z`).
+
+## Trap engine
+
+`Traps.tick` runs every client tick: evaluate the configured trigger against live client
+state (player AABBs from `entitiesForRendering`, `BlockStateProperties.POWERED` on a
+watched plate, own damage timestamps from `Features`), and on a positive hit — after the
+cooldown — fire the enabled actions. Alert uses the actionbar + chat, activation is one
+`useItemOn` against the stored block, throw rotates the local player toward the trigger
+with plain `setYRot/setXRot` and calls `useItem`. Everything is a normal client action.
+
+## Farm engine
+
+`Farms.tick` owns the region monitor (500 ms), the 10-tick nearby-density scan, bonemeal
+and replant (both 10-tick gated `useItemOn` on the current hit result), and the MLG: fall
+distance is computed from the player's own Y while `onGround()` tracks the last landing,
+so no fall-distance API is needed. The bucket swap uses `Inventory.setSelectedSlot` with a
+12-tick restore timer.
 
 ## Offline build notes (how this jar was produced)
 
