@@ -1,6 +1,7 @@
 package dev.optimise.ui;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -9,26 +10,32 @@ import java.util.function.IntSupplier;
 
 import dev.optimise.config.ModConfig;
 import dev.optimise.features.AutoBuilder;
+import dev.optimise.features.Farms;
+import dev.optimise.features.Traps;
 import dev.optimise.waypoints.Waypoints;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * The dashboard opened with the # key: five categories, one button per module,
- * live state labels. Widgets are built once per screen init through
+ * The dashboard opened with the # key: eight categories, one button per
+ * module, live state labels. Widgets are built once per screen init through
  * ScreenEvents.AFTER_INIT; switching categories only flips visibility so no
  * widget list is mutated while a click is being handled.
  */
 public class OptimiseScreen extends Screen {
 
-	private static final String[] CATEGORIES = { "RENDER", "HUD", "PLAYER", "PVP", "BUILD" };
+	private static final String[] CATEGORIES = { "RENDER", "HUD", "PLAYER", "PVP",
+			"TRAPS", "FARMS", "WORLD", "BUILD" };
+	private static final String[] TABS = { "RND", "HUD", "PLY", "PVP", "TRP", "FRM",
+			"WLD", "BLD" };
 	private static final int PANEL_W = 350;
-	private static final int PANEL_H = 244;
+	private static final int PANEL_H = 264;
 	private static final int ROW_H = 18;
 
 	private static int category = 0;
@@ -51,15 +58,15 @@ public class OptimiseScreen extends Screen {
 		for (List<Button> list : rows) {
 			list.clear();
 		}
-		java.util.Arrays.fill(rowCounts, 0);
+		Arrays.fill(rowCounts, 0);
 
 		int px = panelX();
 		int py = panelY();
 		int pw = panelWidth();
 		int ph = panelHeight();
 
-		int tabWidth = (pw - 20 - 4 * (CATEGORIES.length - 1)) / CATEGORIES.length;
-		for (int i = 0; i < CATEGORIES.length; i++) {
+		int tabWidth = (pw - 20 - 4 * (TABS.length - 1)) / TABS.length;
+		for (int i = 0; i < TABS.length; i++) {
 			final int index = i;
 			Button tab = Button.builder(tabLabel(i), button -> {
 				category = index;
@@ -73,6 +80,9 @@ public class OptimiseScreen extends Screen {
 		buildHudRows();
 		buildPlayerRows();
 		buildPvpRows();
+		buildTrapRows();
+		buildFarmRows();
+		buildWorldRows();
 		buildBuilderRows();
 
 		Button close = Button.builder(Component.literal("Done"), button -> onClose())
@@ -114,6 +124,8 @@ public class OptimiseScreen extends Screen {
 		toggle(2, "Auto eat", () -> ModConfig.autoEat, v -> ModConfig.autoEat = v);
 		toggle(2, "Zoom (hold Z)", () -> ModConfig.zoomEnabled, v -> ModConfig.zoomEnabled = v);
 		toggle(2, "Fullbright (gamma)", () -> ModConfig.fullbright, v -> ModConfig.fullbright = v);
+		toggle(2, "Auto-totem (under 10 HP)", () -> ModConfig.autoTotem,
+				v -> ModConfig.autoTotem = v);
 	}
 
 	private void buildPvpRows() {
@@ -125,24 +137,92 @@ public class OptimiseScreen extends Screen {
 				v -> ModConfig.lowHealthFlash = v);
 	}
 
+	private void buildTrapRows() {
+		toggle(4, "Trap armed (T)", () -> ModConfig.trapEnabled,
+				v -> ModConfig.trapEnabled = v);
+		cycle(4, "Trigger", () -> ModConfig.trapType, v -> ModConfig.trapType = v,
+				new int[] { 0, 1, 2, 3 });
+		action(4, "Set trigger from crosshair", () -> setFromCrosshair(true));
+		action(4, "Set trap block from crosshair", () -> setFromCrosshair(false));
+		cycle(4, "Trigger radius", () -> ModConfig.trapRadius,
+				v -> ModConfig.trapRadius = v, new int[] { 1, 2, 3, 4 });
+		toggle(4, "Alert (chat + actionbar)", () -> ModConfig.trapAlert,
+				v -> ModConfig.trapAlert = v);
+		toggle(4, "Activate trap block", () -> ModConfig.trapActivate,
+				v -> ModConfig.trapActivate = v);
+		toggle(4, "Throw held item (auto-face)", () -> ModConfig.trapThrow,
+				v -> ModConfig.trapThrow = v);
+		cycle(4, "Cooldown", () -> ModConfig.trapCooldown,
+				v -> ModConfig.trapCooldown = v, new int[] { 1, 2, 3, 5, 10 });
+	}
+
+	private void buildFarmRows() {
+		toggle(5, "Grinder monitor", () -> ModConfig.farmMonitor,
+				v -> ModConfig.farmMonitor = v);
+		action(5, "Set grinder region from crosshair", () -> {
+			Minecraft mc = Minecraft.getInstance();
+			if (mc.hitResult instanceof BlockHitResult blockHit) {
+				ModConfig.farmX = blockHit.getBlockPos().getX();
+				ModConfig.farmY = blockHit.getBlockPos().getY();
+				ModConfig.farmZ = blockHit.getBlockPos().getZ();
+				ModConfig.save();
+			}
+		});
+		cycle(5, "Monitor radius", () -> ModConfig.farmRadius,
+				v -> ModConfig.farmRadius = v, new int[] { 8, 16, 24, 32, 48 });
+		toggle(5, "Auto bone meal", () -> ModConfig.autoBoneMeal,
+				v -> ModConfig.autoBoneMeal = v);
+		toggle(5, "Auto replant seeds", () -> ModConfig.autoReplant,
+				v -> ModConfig.autoReplant = v);
+		toggle(5, "Auto water MLG", () -> ModConfig.autoMlg, v -> ModConfig.autoMlg = v);
+	}
+
+	private void buildWorldRows() {
+		toggle(6, "Looking-at block info", () -> ModConfig.worldLookingAt,
+				v -> ModConfig.worldLookingAt = v);
+		toggle(6, "Day counter + sunset timer", () -> ModConfig.worldDayCounter,
+				v -> ModConfig.worldDayCounter = v);
+		toggle(6, "Nearby mob density", () -> ModConfig.worldMobDensity,
+				v -> ModConfig.worldMobDensity = v);
+	}
+
 	private void buildBuilderRows() {
-		toggle(4, "Schematic builder (B)", () -> ModConfig.builder, v -> ModConfig.builder = v);
-		cycle(4, "Placement delay", () -> ModConfig.builderPacing, v -> ModConfig.builderPacing = v,
+		toggle(7, "Schematic builder (B)", () -> ModConfig.builder, v -> ModConfig.builder = v);
+		cycle(7, "Placement delay", () -> ModConfig.builderPacing, v -> ModConfig.builderPacing = v,
 				new int[] { 1, 2, 3, 5, 8 });
-		action(4, "Add waypoint here", () -> {
+		action(7, "Add waypoint here", () -> {
 			var player = Minecraft.getInstance().player;
 			if (player != null) {
 				Waypoints.add("WP" + (Waypoints.all().size() + 1), player.blockPosition());
 			}
 		});
-		action(4, "Remove nearest waypoint", () -> {
+		action(7, "Remove nearest waypoint", () -> {
 			var player = Minecraft.getInstance().player;
 			if (player != null) {
 				Waypoints.removeNearest(player.getX(), player.getY(), player.getZ());
 			}
 		});
-		action(4, "Clear all waypoints", Waypoints::clear);
-		action(4, "Reload schematic file", AutoBuilder::reload);
+		action(7, "Clear all waypoints", Waypoints::clear);
+		action(7, "Reload schematic file", AutoBuilder::reload);
+	}
+
+	/** true = trigger position, false = trap (lever/button/TNT) block. */
+	private void setFromCrosshair(boolean trigger) {
+		Minecraft mc = Minecraft.getInstance();
+		if (!(mc.hitResult instanceof BlockHitResult blockHit)) {
+			return;
+		}
+		var pos = blockHit.getBlockPos();
+		if (trigger) {
+			ModConfig.trapX = pos.getX();
+			ModConfig.trapY = pos.getY();
+			ModConfig.trapZ = pos.getZ();
+		} else {
+			ModConfig.leverX = pos.getX();
+			ModConfig.leverY = pos.getY();
+			ModConfig.leverZ = pos.getZ();
+		}
+		ModConfig.save();
 	}
 
 	private void toggle(int cat, String label, BooleanSupplier get, Consumer<Boolean> set) {
@@ -157,7 +237,11 @@ public class OptimiseScreen extends Screen {
 
 	private void cycle(int cat, String label, IntSupplier get, IntConsumer set, int[] values) {
 		int index = rowCounts[cat]++;
-		Button button = Button.builder(Component.literal(cycleLabel(label, get.getAsInt())), buttonClicked -> {
+		String shown = label;
+		if (label.equals("Trigger")) {
+			shown = label + " (" + Traps.typeName() + ")";
+		}
+		Button button = Button.builder(Component.literal(cycleLabel(shown, get.getAsInt())), buttonClicked -> {
 			int current = get.getAsInt();
 			int position = 0;
 			for (int i = 0; i < values.length; i++) {
@@ -169,7 +253,10 @@ public class OptimiseScreen extends Screen {
 			int next = values[(position + 1) % values.length];
 			set.accept(next);
 			ModConfig.save();
-			buttonClicked.setMessage(Component.literal(cycleLabel(label, next)));
+			String text = label.equals("Trigger")
+					? label + " (" + Traps.typeName() + ")"
+					: label;
+			buttonClicked.setMessage(Component.literal(cycleLabel(text, next)));
 		}).bounds(rowX(), rowY(cat, index), rowWidth(), 16).build();
 		addRow(cat, button);
 	}
@@ -199,8 +286,7 @@ public class OptimiseScreen extends Screen {
 	}
 
 	private Component tabLabel(int index) {
-		return Component.literal(index == category ? "[" + CATEGORIES[index] + "]"
-				: CATEGORIES[index]);
+		return Component.literal(index == category ? "[" + TABS[index] + "]" : TABS[index]);
 	}
 
 	private static String stateLabel(String label, boolean on) {

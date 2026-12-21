@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.optimise.config.ModConfig;
+import dev.optimise.features.Farms;
+import dev.optimise.features.Traps;
 import dev.optimise.waypoints.Waypoints;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -109,6 +111,24 @@ public final class EspOverlay {
 						player.getX(), player.getY(), player.getZ()) + "m",
 						box, COLOR_WAYPOINT, false));
 			}
+		}
+
+		if (ModConfig.trapEnabled && Traps.hasTrigger()) {
+			AABB triggerBox = new AABB(ModConfig.trapX, ModConfig.trapY, ModConfig.trapZ,
+					ModConfig.trapX + 1, ModConfig.trapY + 1, ModConfig.trapZ + 1);
+			boxes.add(new Box("trigger", triggerBox, COLOR_HOSTILE, false));
+		}
+		if (ModConfig.trapActivate && Traps.hasLever()) {
+			AABB leverBox = new AABB(ModConfig.leverX, ModConfig.leverY, ModConfig.leverZ,
+					ModConfig.leverX + 1, ModConfig.leverY + 1, ModConfig.leverZ + 1);
+			boxes.add(new Box("trap block", leverBox, COLOR_CONTAINER, false));
+		}
+		if (ModConfig.farmMonitor && Farms.hasRegion()) {
+			int r = ModConfig.farmRadius;
+			AABB region = new AABB(ModConfig.farmX - r, ModConfig.farmY - r,
+					ModConfig.farmZ - r, ModConfig.farmX + 1 + r, ModConfig.farmY + 1 + r,
+				ModConfig.farmZ + 1 + r);
+			boxes.add(new Box("grinder", region, 0xFF44FFFF, false));
 		}
 
 		if (ModConfig.targetBox && mc.hitResult != null

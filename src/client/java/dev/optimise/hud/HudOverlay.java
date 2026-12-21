@@ -5,6 +5,8 @@ import java.util.Locale;
 import dev.optimise.config.ModConfig;
 import dev.optimise.esp.EspOverlay;
 import dev.optimise.features.AutoBuilder;
+import dev.optimise.features.Farms;
+import dev.optimise.features.Traps;
 import dev.optimise.features.Features;
 import dev.optimise.waypoints.Waypoints;
 import net.minecraft.client.Minecraft;
@@ -56,6 +58,13 @@ public final class HudOverlay {
 					+ "  " + biome(mc, player.blockPosition()), 6, y, 0xFFB8C4D0);
 			y = line(graphics, font, String.format(Locale.ROOT, "Speed %.1f m/s",
 					horizontalSpeed(player)), 6, y, 0xFFB8C4D0);
+			if (ModConfig.worldDayCounter) {
+				y = line(graphics, font, dayLine(mc.level.getDayTime()), 6, y, 0xFFB8C4D0);
+			}
+			if (ModConfig.worldMobDensity) {
+				y = line(graphics, font, "Nearby: " + Farms.nearHostile() + " hostile, "
+						+ Farms.nearPassive() + " passive", 6, y, 0xFFB8C4D0);
+			}
 			Waypoints.Waypoint nearest = Waypoints.nearest(player.getX(), player.getY(),
 					player.getZ());
 			if (nearest != null) {
@@ -75,6 +84,20 @@ public final class HudOverlay {
 			int[] stock = Features.stockCounts(player);
 			y = line(graphics, font, "Totems " + stock[0] + " | Apples " + stock[1]
 					+ " | Pearls " + stock[2], 6, y, 0xFFDDDD88);
+		}
+		if (ModConfig.trapEnabled) {
+			y = line(graphics, font, Traps.status(), 6, y, 0xFFFF8866);
+		}
+		if (ModConfig.farmMonitor && Farms.hasRegion()) {
+			y = line(graphics, font, "Grinder: " + Farms.hostile() + " hostile, "
+					+ Farms.passive() + " passive, " + Farms.items() + " items", 6, y,
+					0xFF88DDFF);
+		}
+		if (ModConfig.worldLookingAt) {
+			String looking = lookingAt(mc);
+			if (looking != null) {
+				y = line(graphics, font, looking, 6, y, 0xFFCCDDCC);
+			}
 		}
 
 		if (ModConfig.hudKeystrokes) {
@@ -196,6 +219,32 @@ public final class HudOverlay {
 		graphics.fill(x, y, x + barWidth, y + 3, 0x99000000);
 		int fill = (int) (barWidth * strength);
 		graphics.fill(x, y, x + fill, y + 3, 0xFFEE5555);
+	}
+
+	private static String lookingAt(Minecraft mc) {
+		if (!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult blockHit)) {
+			return null;
+		}
+		var pos = blockHit.getBlockPos();
+		var state = mc.level.getBlockState(pos);
+		var key = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+				.getKey(state.getBlock());
+		return "Looking: " + (key == null ? "?" : key.getPath().replace('_', ' '))
+				+ " " + pos.getX() + "," + pos.getY() + "," + pos.getZ();
+	}
+
+	private static String dayLine(long dayTime) {
+		long day = dayTime / 24000L + 1;
+		long t = dayTime % 24000L;
+		if (t < 12300L) {
+			long seconds = (12300L - t) / 20L;
+			return "Day " + day + " - sunset in " + seconds / 60 + ":"
+					+ String.format(Locale.ROOT, "%02d", seconds % 60);
+		}
+		if (t < 13000L) {
+			return "Day " + day + " - dusk";
+		}
+		return "Day " + day + " - night";
 	}
 
 	private static int ping(Minecraft mc) {
