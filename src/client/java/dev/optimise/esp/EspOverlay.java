@@ -53,6 +53,12 @@ public final class EspOverlay {
 		return containers;
 	}
 
+	public static boolean usingEsp() {
+		return Minecraft.getInstance().player != null
+				&& Minecraft.getInstance().level != null
+				&& !Minecraft.getInstance().options.hideGui;
+	}
+
 	public static void render(GuiGraphicsExtractor graphics) {
 		if (!ModConfig.hudEnabled) {
 			return;
@@ -213,7 +219,7 @@ public final class EspOverlay {
 	 * Projects a world position onto the screen using the player's eye and
 	 * rotations. Returns {x, y} or null when the point is behind the camera.
 	 */
-	private static int[] project(LocalPlayer player, Vec3 eye, double fov,
+	public static int[] project(LocalPlayer player, Vec3 eye, double fov,
 			int width, int height, double x, double y, double z) {
 		double dx = x - eye.x;
 		double dy = y - eye.y;

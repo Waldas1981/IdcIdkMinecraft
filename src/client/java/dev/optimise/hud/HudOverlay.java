@@ -8,6 +8,7 @@ import dev.optimise.features.AutoBuilder;
 import dev.optimise.features.Farms;
 import dev.optimise.features.Traps;
 import dev.optimise.features.Features;
+import dev.optimise.features.Visuals;
 import dev.optimise.waypoints.Waypoints;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -45,6 +46,7 @@ public final class HudOverlay {
 		int height = graphics.guiHeight();
 
 		EspOverlay.render(graphics);
+		Visuals.render(graphics);
 
 		int y = 6;
 		if (ModConfig.hudInfo) {

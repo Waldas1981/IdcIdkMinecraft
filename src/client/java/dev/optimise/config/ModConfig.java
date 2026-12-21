@@ -76,6 +76,41 @@ public final class ModConfig {
 	public static boolean worldDayCounter = false;
 	public static boolean worldMobDensity = false;
 
+	// --- combat hacks ---
+	public static boolean killAura = false;
+	public static boolean auraPlayers = true;
+	public static boolean auraMobs = false;
+	public static boolean triggerBot = false;
+	public static boolean aimAssist = false;
+	public static boolean autoClicker = false;
+	public static int clickCps = 10;
+	public static boolean wTap = false;
+	public static boolean crits = false;
+
+	// --- auto build (crystal family) ---
+	public static boolean autoCrystal = false;
+	public static boolean surround = false;
+	public static boolean autoTrap = false;
+	public static boolean holeFiller = false;
+	public static boolean autoWeb = false;
+
+	// --- movement hacks ---
+	public static boolean fly = false;
+	public static boolean highJump = false;
+	public static boolean safeWalk = false;
+
+	// --- visual extras ---
+	public static boolean tracers = false;
+	public static boolean nametags = false;
+	public static boolean holeEsp = false;
+	public static boolean trajectories = false;
+	public static boolean targetHud = false;
+	public static boolean logoutSpots = false;
+	public static boolean notifications = true;
+
+	// --- guide ---
+	public static boolean guideSeen = false;
+
 	// --- builder ---
 	public static boolean builder = false;
 	public static int builderPacing = 3;
@@ -148,6 +183,31 @@ public final class ModConfig {
 		worldLookingAt = bool(props, "worldLookingAt", worldLookingAt);
 		worldDayCounter = bool(props, "worldDayCounter", worldDayCounter);
 		worldMobDensity = bool(props, "worldMobDensity", worldMobDensity);
+		killAura = bool(props, "killAura", killAura);
+		auraPlayers = bool(props, "auraPlayers", auraPlayers);
+		auraMobs = bool(props, "auraMobs", auraMobs);
+		triggerBot = bool(props, "triggerBot", triggerBot);
+		aimAssist = bool(props, "aimAssist", aimAssist);
+		autoClicker = bool(props, "autoClicker", autoClicker);
+		clickCps = num(props, "clickCps", clickCps, 1, 20);
+		wTap = bool(props, "wTap", wTap);
+		crits = bool(props, "crits", crits);
+		autoCrystal = bool(props, "autoCrystal", autoCrystal);
+		surround = bool(props, "surround", surround);
+		autoTrap = bool(props, "autoTrap", autoTrap);
+		holeFiller = bool(props, "holeFiller", holeFiller);
+		autoWeb = bool(props, "autoWeb", autoWeb);
+		fly = bool(props, "fly", fly);
+		highJump = bool(props, "highJump", highJump);
+		safeWalk = bool(props, "safeWalk", safeWalk);
+		tracers = bool(props, "tracers", tracers);
+		nametags = bool(props, "nametags", nametags);
+		holeEsp = bool(props, "holeEsp", holeEsp);
+		trajectories = bool(props, "trajectories", trajectories);
+		targetHud = bool(props, "targetHud", targetHud);
+		logoutSpots = bool(props, "logoutSpots", logoutSpots);
+		notifications = bool(props, "notifications", notifications);
+		guideSeen = bool(props, "guideSeen", guideSeen);
 		builder = bool(props, "builder", builder);
 		builderPacing = num(props, "builderPacing", builderPacing, 1, 10);
 		hudEnabled = bool(props, "hudEnabled", hudEnabled);
@@ -203,6 +263,31 @@ public final class ModConfig {
 		props.setProperty("worldLookingAt", Boolean.toString(worldLookingAt));
 		props.setProperty("worldDayCounter", Boolean.toString(worldDayCounter));
 		props.setProperty("worldMobDensity", Boolean.toString(worldMobDensity));
+		props.setProperty("killAura", Boolean.toString(killAura));
+		props.setProperty("auraPlayers", Boolean.toString(auraPlayers));
+		props.setProperty("auraMobs", Boolean.toString(auraMobs));
+		props.setProperty("triggerBot", Boolean.toString(triggerBot));
+		props.setProperty("aimAssist", Boolean.toString(aimAssist));
+		props.setProperty("autoClicker", Boolean.toString(autoClicker));
+		props.setProperty("clickCps", Integer.toString(clickCps));
+		props.setProperty("wTap", Boolean.toString(wTap));
+		props.setProperty("crits", Boolean.toString(crits));
+		props.setProperty("autoCrystal", Boolean.toString(autoCrystal));
+		props.setProperty("surround", Boolean.toString(surround));
+		props.setProperty("autoTrap", Boolean.toString(autoTrap));
+		props.setProperty("holeFiller", Boolean.toString(holeFiller));
+		props.setProperty("autoWeb", Boolean.toString(autoWeb));
+		props.setProperty("fly", Boolean.toString(fly));
+		props.setProperty("highJump", Boolean.toString(highJump));
+		props.setProperty("safeWalk", Boolean.toString(safeWalk));
+		props.setProperty("tracers", Boolean.toString(tracers));
+		props.setProperty("nametags", Boolean.toString(nametags));
+		props.setProperty("holeEsp", Boolean.toString(holeEsp));
+		props.setProperty("trajectories", Boolean.toString(trajectories));
+		props.setProperty("targetHud", Boolean.toString(targetHud));
+		props.setProperty("logoutSpots", Boolean.toString(logoutSpots));
+		props.setProperty("notifications", Boolean.toString(notifications));
+		props.setProperty("guideSeen", Boolean.toString(guideSeen));
 		props.setProperty("builder", Boolean.toString(builder));
 		props.setProperty("builderPacing", Integer.toString(builderPacing));
 		props.setProperty("hudEnabled", Boolean.toString(hudEnabled));

@@ -18,6 +18,11 @@ import dev.optimise.features.Farms;
 import dev.optimise.features.Traps;
 import dev.optimise.features.Features;
 import dev.optimise.hud.HudOverlay;
+import dev.optimise.features.Auto;
+import dev.optimise.features.Combat;
+import dev.optimise.features.Movement;
+import dev.optimise.features.Visuals;
+import dev.optimise.ui.GuideScreen;
 import dev.optimise.ui.OptimiseScreen;
 import dev.optimise.waypoints.Waypoints;
 import org.slf4j.Logger;
@@ -70,6 +75,8 @@ public class OptimiseMod implements ClientModInitializer {
 		ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
 			if (screen instanceof OptimiseScreen optimiseScreen) {
 				optimiseScreen.buildWidgets();
+			} else if (screen instanceof GuideScreen guideScreen) {
+				guideScreen.buildWidgets();
 			}
 		});
 
@@ -86,6 +93,10 @@ public class OptimiseMod implements ClientModInitializer {
 			Traps.tick(client);
 			Farms.tick(client);
 			AutoBuilder.tick(client);
+			Combat.tick(client);
+			Auto.tick(client);
+			Movement.tick(client);
+			Visuals.tick(client);
 		});
 
 		LOGGER.info("Optimise initialised - press # for the dashboard");

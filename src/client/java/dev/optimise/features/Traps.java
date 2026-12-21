@@ -178,7 +178,7 @@ public final class Traps {
 	}
 
 	/** Turns the player toward a point using plain view rotation. */
-	private static void face(LocalPlayer player, Vec3 target) {
+	public static void face(LocalPlayer player, Vec3 target) {
 		double dx = target.x - player.getX();
 		double dy = target.y - (player.getY() + 1.62);
 		double dz = target.z - player.getZ();
