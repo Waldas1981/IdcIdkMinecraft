@@ -14,6 +14,8 @@ import net.minecraft.resources.Identifier;
 import dev.optimise.config.ModConfig;
 import dev.optimise.esp.EspOverlay;
 import dev.optimise.features.AutoBuilder;
+import dev.optimise.features.Farms;
+import dev.optimise.features.Traps;
 import dev.optimise.features.Features;
 import dev.optimise.hud.HudOverlay;
 import dev.optimise.ui.OptimiseScreen;
@@ -37,6 +39,7 @@ public class OptimiseMod implements ClientModInitializer {
 	public static KeyMapping hudKey;
 	public static KeyMapping autoToolKey;
 	public static KeyMapping zoomKey;
+	public static KeyMapping trapKey;
 
 	private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath(MOD_ID, "overlay");
 
@@ -61,6 +64,8 @@ public class OptimiseMod implements ClientModInitializer {
 				new KeyMapping("key.optimise.autotool", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, category));
 		zoomKey = KeyMappingHelper.registerKeyMapping(
 				new KeyMapping("key.optimise.zoom", InputConstants.Type.KEYBOARD, InputConstants.KEY_Z, category));
+		trapKey = KeyMappingHelper.registerKeyMapping(
+				new KeyMapping("key.optimise.trap", InputConstants.Type.KEYBOARD, InputConstants.KEY_T, category));
 
 		ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
 			if (screen instanceof OptimiseScreen optimiseScreen) {
@@ -78,6 +83,8 @@ public class OptimiseMod implements ClientModInitializer {
 			}
 			ModConfig.handleQuickKeys();
 			Features.tick(client);
+			Traps.tick(client);
+			Farms.tick(client);
 			AutoBuilder.tick(client);
 		});
 

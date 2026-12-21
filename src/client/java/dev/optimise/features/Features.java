@@ -38,7 +38,11 @@ public final class Features {
 	private static UUID comboTarget;
 	private static float lastHealth = -1;
 	private static long comboStamp;
+	private static long hurtStamp;
 	private static double reach;
+	private static int totemPulse;
+	private static int totemRestore = -1;
+	private static int totemRestoreTicks;
 
 	private static Integer zoomBaseFov;
 	private static double baseGamma;
@@ -55,7 +59,16 @@ public final class Features {
 		}
 		LocalPlayer player = mc.player;
 
+		if (totemPulse > 0) {
+			mc.options.keySwapOffhand.setDown(false);
+			totemPulse--;
+		}
+		if (totemRestoreTicks > 0 && --totemRestoreTicks == 0 && totemRestore >= 0) {
+			player.getInventory().setSelectedSlot(totemRestore);
+			totemRestore = -1;
+		}
 		trackClicks();
+		runAutoTotem(mc, player);
 		updateCombo(mc, player);
 		updateReach(mc);
 		checkDeathWaypoint(mc, player);
@@ -92,6 +105,7 @@ public final class Features {
 		}
 		if (lastHealth >= 0 && player.getHealth() < lastHealth) {
 			combo = 0;
+			hurtStamp = System.currentTimeMillis();
 		}
 		lastHealth = player.getHealth();
 
@@ -130,6 +144,42 @@ public final class Features {
 
 	public static double reach() {
 		return reach;
+	}
+
+	/** True shortly after the player took damage - drives the "I'm hurt" trap. */
+	public static boolean recentlyHurt() {
+		return System.currentTimeMillis() - hurtStamp < 1200L;
+	}
+
+	/**
+	 * Swaps a hotbar totem into the offhand by pulsing the vanilla swap key
+	 * when health drops below 10, then puts the hotbar selection back.
+	 */
+	private static void runAutoTotem(Minecraft mc, LocalPlayer player) {
+		if (!ModConfig.autoTotem || player.getHealth() >= 10.0F || totemRestoreTicks > 0) {
+			return;
+		}
+		var inventory = player.getInventory();
+		if (inventory.getItem(40).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING)) {
+			return;
+		}
+		int slot = -1;
+		for (int i = 0; i < 9; i++) {
+			if (inventory.getItem(i).is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING)) {
+				slot = i;
+				break;
+			}
+		}
+		if (slot < 0) {
+			return;
+		}
+		totemRestore = inventory.getSelectedSlot();
+		if (slot != totemRestore) {
+			inventory.setSelectedSlot(slot);
+		}
+		mc.options.keySwapOffhand.setDown(true);
+		totemPulse = 1;
+		totemRestoreTicks = 12;
 	}
 
 	private static void checkDeathWaypoint(Minecraft mc, LocalPlayer player) {
