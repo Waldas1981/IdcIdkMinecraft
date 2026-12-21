@@ -31,10 +31,10 @@ import net.minecraft.world.phys.BlockHitResult;
 public class OptimiseScreen extends Screen {
 
 	private static final String[] CATEGORIES = { "RENDER", "HUD", "PLAYER", "PVP",
-			"TRAPS", "FARMS", "WORLD", "BUILD" };
-	private static final String[] TABS = { "RND", "HUD", "PLY", "PVP", "TRP", "FRM",
-			"WLD", "BLD" };
-	private static final int PANEL_W = 350;
+			"COMBAT", "AUTOFIGHT", "MOVE", "TRAPS", "FARMS", "WORLD", "BUILD", "VISUALS" };
+	private static final String[] TABS = { "RND", "HUD", "PLY", "PVP", "CMB", "AUT",
+			"MOV", "TRP", "FRM", "WLD", "BLD", "VIS" };
+	private static final int PANEL_W = 380;
 	private static final int PANEL_H = 264;
 	private static final int ROW_H = 18;
 
@@ -80,10 +80,14 @@ public class OptimiseScreen extends Screen {
 		buildHudRows();
 		buildPlayerRows();
 		buildPvpRows();
+		buildCombatRows();
+		buildAutoRows();
+		buildMoveRows();
 		buildTrapRows();
 		buildFarmRows();
 		buildWorldRows();
 		buildBuilderRows();
+		buildVisualRows();
 
 		Button close = Button.builder(Component.literal("Done"), button -> onClose())
 				.bounds(px + pw - 80, py + ph - 26, 70, 16).build();
@@ -116,6 +120,10 @@ public class OptimiseScreen extends Screen {
 				v -> ModConfig.hudStock = v);
 		toggle(1, "Attack cooldown bar", () -> ModConfig.hudCooldown,
 				v -> ModConfig.hudCooldown = v);
+		toggle(1, "Low-health / armour notices", () -> ModConfig.notifications,
+				v -> ModConfig.notifications = v);
+		action(1, "Open technique guide", () -> Minecraft.getInstance().gui
+				.setScreen(new GuideScreen()));
 	}
 
 	private void buildPlayerRows() {
@@ -137,29 +145,63 @@ public class OptimiseScreen extends Screen {
 				v -> ModConfig.lowHealthFlash = v);
 	}
 
+	private void buildCombatRows() {
+		toggle(4, "Killaura (auto-attack in range)", () -> ModConfig.killAura,
+				v -> ModConfig.killAura = v);
+		toggle(4, "Triggerbot (crosshair only)", () -> ModConfig.triggerBot,
+				v -> ModConfig.triggerBot = v);
+		toggle(4, "Aim assist (soft rotate)", () -> ModConfig.aimAssist,
+				v -> ModConfig.aimAssist = v);
+		toggle(4, "Auto clicker", () -> ModConfig.autoClicker,
+				v -> ModConfig.autoClicker = v);
+		cycle(4, "Click speed", () -> ModConfig.clickCps, v -> ModConfig.clickCps = v,
+				new int[] { 6, 8, 10, 12, 14, 16, 20 });
+		toggle(4, "W-tap after hits", () -> ModConfig.wTap, v -> ModConfig.wTap = v);
+		toggle(4, "Crit boost on attack", () -> ModConfig.crits, v -> ModConfig.crits = v);
+	}
+
+	private void buildAutoRows() {
+		toggle(5, "Auto crystal (place + break)", () -> ModConfig.autoCrystal,
+				v -> ModConfig.autoCrystal = v);
+		toggle(5, "Surround (obsidian ring)", () -> ModConfig.surround,
+				v -> ModConfig.surround = v);
+		toggle(5, "Auto trap (box nearby player)", () -> ModConfig.autoTrap,
+				v -> ModConfig.autoTrap = v);
+		toggle(5, "Hole filler", () -> ModConfig.holeFiller,
+				v -> ModConfig.holeFiller = v);
+		toggle(5, "Auto web", () -> ModConfig.autoWeb, v -> ModConfig.autoWeb = v);
+	}
+
+	private void buildMoveRows() {
+		toggle(6, "Fly (creative style)", () -> ModConfig.fly, v -> ModConfig.fly = v);
+		toggle(6, "High jump", () -> ModConfig.highJump, v -> ModConfig.highJump = v);
+		toggle(6, "Safe walk (edge guard)", () -> ModConfig.safeWalk,
+				v -> ModConfig.safeWalk = v);
+	}
+
 	private void buildTrapRows() {
-		toggle(4, "Trap armed (T)", () -> ModConfig.trapEnabled,
+		toggle(7, "Trap armed (T)", () -> ModConfig.trapEnabled,
 				v -> ModConfig.trapEnabled = v);
-		cycle(4, "Trigger", () -> ModConfig.trapType, v -> ModConfig.trapType = v,
+		cycle(7, "Trigger", () -> ModConfig.trapType, v -> ModConfig.trapType = v,
 				new int[] { 0, 1, 2, 3 });
-		action(4, "Set trigger from crosshair", () -> setFromCrosshair(true));
-		action(4, "Set trap block from crosshair", () -> setFromCrosshair(false));
-		cycle(4, "Trigger radius", () -> ModConfig.trapRadius,
+		action(7, "Set trigger from crosshair", () -> setFromCrosshair(true));
+		action(7, "Set trap block from crosshair", () -> setFromCrosshair(false));
+		cycle(7, "Trigger radius", () -> ModConfig.trapRadius,
 				v -> ModConfig.trapRadius = v, new int[] { 1, 2, 3, 4 });
-		toggle(4, "Alert (chat + actionbar)", () -> ModConfig.trapAlert,
+		toggle(7, "Alert (chat + actionbar)", () -> ModConfig.trapAlert,
 				v -> ModConfig.trapAlert = v);
-		toggle(4, "Activate trap block", () -> ModConfig.trapActivate,
+		toggle(7, "Activate trap block", () -> ModConfig.trapActivate,
 				v -> ModConfig.trapActivate = v);
-		toggle(4, "Throw held item (auto-face)", () -> ModConfig.trapThrow,
+		toggle(7, "Throw held item (auto-face)", () -> ModConfig.trapThrow,
 				v -> ModConfig.trapThrow = v);
-		cycle(4, "Cooldown", () -> ModConfig.trapCooldown,
+		cycle(7, "Cooldown", () -> ModConfig.trapCooldown,
 				v -> ModConfig.trapCooldown = v, new int[] { 1, 2, 3, 5, 10 });
 	}
 
 	private void buildFarmRows() {
-		toggle(5, "Grinder monitor", () -> ModConfig.farmMonitor,
+		toggle(8, "Grinder monitor", () -> ModConfig.farmMonitor,
 				v -> ModConfig.farmMonitor = v);
-		action(5, "Set grinder region from crosshair", () -> {
+		action(8, "Set grinder region from crosshair", () -> {
 			Minecraft mc = Minecraft.getInstance();
 			if (mc.hitResult instanceof BlockHitResult blockHit) {
 				ModConfig.farmX = blockHit.getBlockPos().getX();
@@ -168,45 +210,59 @@ public class OptimiseScreen extends Screen {
 				ModConfig.save();
 			}
 		});
-		cycle(5, "Monitor radius", () -> ModConfig.farmRadius,
+		cycle(8, "Monitor radius", () -> ModConfig.farmRadius,
 				v -> ModConfig.farmRadius = v, new int[] { 8, 16, 24, 32, 48 });
-		toggle(5, "Auto bone meal", () -> ModConfig.autoBoneMeal,
+		toggle(8, "Auto bone meal", () -> ModConfig.autoBoneMeal,
 				v -> ModConfig.autoBoneMeal = v);
-		toggle(5, "Auto replant seeds", () -> ModConfig.autoReplant,
+		toggle(8, "Auto replant seeds", () -> ModConfig.autoReplant,
 				v -> ModConfig.autoReplant = v);
-		toggle(5, "Auto water MLG", () -> ModConfig.autoMlg, v -> ModConfig.autoMlg = v);
+		toggle(8, "Auto water MLG", () -> ModConfig.autoMlg, v -> ModConfig.autoMlg = v);
 	}
 
 	private void buildWorldRows() {
-		toggle(6, "Looking-at block info", () -> ModConfig.worldLookingAt,
+		toggle(9, "Looking-at block info", () -> ModConfig.worldLookingAt,
 				v -> ModConfig.worldLookingAt = v);
-		toggle(6, "Day counter + sunset timer", () -> ModConfig.worldDayCounter,
+		toggle(9, "Day counter + sunset timer", () -> ModConfig.worldDayCounter,
 				v -> ModConfig.worldDayCounter = v);
-		toggle(6, "Nearby mob density", () -> ModConfig.worldMobDensity,
+		toggle(9, "Nearby mob density", () -> ModConfig.worldMobDensity,
 				v -> ModConfig.worldMobDensity = v);
 	}
 
 	private void buildBuilderRows() {
-		toggle(7, "Schematic builder (B)", () -> ModConfig.builder, v -> ModConfig.builder = v);
-		cycle(7, "Placement delay", () -> ModConfig.builderPacing, v -> ModConfig.builderPacing = v,
+		toggle(10, "Schematic builder (B)", () -> ModConfig.builder, v -> ModConfig.builder = v);
+		cycle(10, "Placement delay", () -> ModConfig.builderPacing, v -> ModConfig.builderPacing = v,
 				new int[] { 1, 2, 3, 5, 8 });
-		action(7, "Add waypoint here", () -> {
+		action(10, "Add waypoint here", () -> {
 			var player = Minecraft.getInstance().player;
 			if (player != null) {
 				Waypoints.add("WP" + (Waypoints.all().size() + 1), player.blockPosition());
 			}
 		});
-		action(7, "Remove nearest waypoint", () -> {
+		action(10, "Remove nearest waypoint", () -> {
 			var player = Minecraft.getInstance().player;
 			if (player != null) {
 				Waypoints.removeNearest(player.getX(), player.getY(), player.getZ());
 			}
 		});
-		action(7, "Clear all waypoints", Waypoints::clear);
-		action(7, "Reload schematic file", AutoBuilder::reload);
+		action(10, "Clear all waypoints", Waypoints::clear);
+		action(10, "Reload schematic file", AutoBuilder::reload);
 	}
 
 	/** true = trigger position, false = trap (lever/button/TNT) block. */
+	private void buildVisualRows() {
+		toggle(11, "Tracers", () -> ModConfig.tracers, v -> ModConfig.tracers = v);
+		toggle(11, "Name tags (HP / ping / range)", () -> ModConfig.nametags,
+				v -> ModConfig.nametags = v);
+		toggle(11, "Hole ESP (1x1 holes)", () -> ModConfig.holeEsp,
+				v -> ModConfig.holeEsp = v);
+		toggle(11, "Pearl trajectory arc", () -> ModConfig.trajectories,
+				v -> ModConfig.trajectories = v);
+		toggle(11, "Target panel (name + HP)", () -> ModConfig.targetHud,
+				v -> ModConfig.targetHud = v);
+		toggle(11, "Logout spot markers", () -> ModConfig.logoutSpots,
+				v -> ModConfig.logoutSpots = v);
+	}
+
 	private void setFromCrosshair(boolean trigger) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!(mc.hitResult instanceof BlockHitResult blockHit)) {
